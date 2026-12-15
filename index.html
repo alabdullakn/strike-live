@@ -73,7 +73,8 @@ details.card[open] summary::after{content:"–"}
 .t b{font:700 24px/1.15 "Barlow Condensed",sans-serif;display:block;white-space:nowrap}
 .t i{font-style:normal;font-size:12px;color:var(--mute);display:block}
 .cmp{font-size:13px;color:var(--mute);margin-top:10px}
-#res.mini{padding:10px 14px;cursor:pointer}#res.mini .tiles,#res.mini .cmp{display:none}#res.mini .score .big{font-size:36px}#res.mini #cue{font-size:15px;margin:0}
+.imp{display:flex;align-items:center;gap:12px;margin-top:10px;background:var(--card2);border-radius:12px;padding:8px 10px}.imp svg{width:96px;height:32px;flex:none}.imp b{font-size:16px}.imp span{color:var(--mute);font-size:12px}.imp small{display:block;color:var(--mute);font-size:11px}
+#res.mini{padding:10px 14px;cursor:pointer}#res.mini .tiles,#res.mini .cmp,#res.mini .imp{display:none}#res.mini .score .big{font-size:36px}#res.mini #cue{font-size:15px;margin:0}
 #res.mini #rLabel::after{content:' · tap for details'}
 
 .panel{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:4}
@@ -204,6 +205,7 @@ th{color:var(--mute);font-weight:500}
     <div class="score"><span class="big" id="rScore"></span><span id="rLabel"></span></div>
     <div id="cue"></div>
     <div class="tiles" id="rTiles"></div>
+    <div class="imp" id="rImp" hidden></div>
     <div class="cmp" id="rCmp"></div>
   </div>
   <div id="dock">
@@ -248,6 +250,7 @@ th{color:var(--mute);font-weight:500}
     <div class="scroll"><table><thead><tr><th>#</th><th>Club</th><th>Score</th><th>Tempo</th><th>Path</th><th>Labels</th></tr></thead><tbody id="sRows"></tbody></table></div>
     <div class="row"><button class="b" id="sCsv">Download CSV</button><button class="b" id="sJson">Training file</button><button class="b" id="sNew">New session</button></div>
     <p class="fine" id="sRef"></p>
+    <p class="fine" id="sModel"></p>
   </div>
 </section>
 
@@ -379,6 +382,54 @@ function judge(m,club){
   return {score,cue:worst[1]<4?'Great swing. Do that again.':worst[2],key:worst[0],head,post,B,pp:pctOf(m.tempo_ratio,B)};
 }
 const grade=(v,good,mid)=>v<=good?'':v<=mid?'mid':'bad';
+
+// ---------- impact location (heel / centre / toe): starter rule, then a personal model trained on your labelled shots
+const FEATS=['hands_out_at_impact_cm','hands_higher_at_impact_cm','head_side_cm','head_up_cm','posture_drop','downswing_outside_backswing_cm','tempo_ratio','peak_hand_speed_ms'];
+const ZN=['heel','centre','toe'];
+const fvec=s=>FEATS.map(k=>k==='posture_drop'?(s.posture_address_deg??0)-(s.posture_impact_deg??0):(s[k]??0));
+const hzOf=s=>s.labels&&s.labels.impact?s.labels.impact.split('-')[1]:null;
+function trainLR(X,y,K,iters=300,lam=.05){ // softmax regression, L2-regularised (small data)
+  const n=X.length,d=X[0].length,W=Array.from({length:K},()=>new Float64Array(d+1));
+  for(let it=0;it<iters;it++){const G=Array.from({length:K},()=>new Float64Array(d+1));
+    for(let i=0;i<n;i++){const p=softmax(W,X[i]);for(let k=0;k<K;k++){const g=p[k]-(y[i]===k?1:0);for(let j=0;j<d;j++)G[k][j]+=g*X[i][j];G[k][d]+=g}}
+    for(let k=0;k<K;k++){for(let j=0;j<d;j++)W[k][j]-=.5*(G[k][j]/n+lam*W[k][j]);W[k][d]-=.5*G[k][d]/n}}
+  return W;
+}
+function softmax(W,x){const d=x.length,z=W.map(w=>{let s=w[d];for(let j=0;j<d;j++)s+=x[j]*w[j];return s}),mx=Math.max(...z),e=z.map(v=>Math.exp(v-mx)),S=e.reduce((a,b)=>a+b,0);return e.map(v=>v/S)}
+let modelCache={key:null,M:null};
+function impactModel(){
+  const Dt=history.filter(s=>s.view==='down-the-line'&&hzOf(s));
+  const key=Dt.map(s=>s.id+hzOf(s)).join();if(key===modelCache.key)return modelCache.M;
+  const M={n:Dt.length,counts:{}};for(const s of Dt)M.counts[hzOf(s)]=(M.counts[hzOf(s)]||0)+1;
+  M.classes=ZN.filter(c=>M.counts[c]);
+  if(Dt.length>=20&&M.classes.length>=2){
+    const X0=Dt.map(fvec),d=FEATS.length,mu=[...Array(d)].map((_,j)=>X0.reduce((a,x)=>a+x[j],0)/X0.length),sd=mu.map((m,j)=>Math.sqrt(X0.reduce((a,x)=>a+(x[j]-m)**2,0)/X0.length)||1);
+    const X=X0.map(x=>x.map((v,j)=>(v-mu[j])/sd[j])),y=Dt.map(s=>M.classes.indexOf(hzOf(s))),K=M.classes.length;
+    // honest accuracy: k-fold cross-validation (each shot predicted by a model that never saw it)
+    const folds=Math.min(10,X.length);let ok=0;
+    for(let f=0;f<folds;f++){const tr=[],te=[];X.forEach((_,i)=>(i%folds===f?te:tr).push(i));
+      const W=trainLR(tr.map(i=>X[i]),tr.map(i=>y[i]),K,200);for(const i of te){const p=softmax(W,X[i]);if(p.indexOf(Math.max(...p))===y[i])ok++}}
+    M.acc=ok/X.length;M.base=Math.max(...Object.values(M.counts))/Dt.length;M.useful=M.acc>=M.base+.05;
+    M.W=trainLR(X,y,K);M.mu=mu;M.sd=sd;
+  }
+  modelCache={key,M};return M;
+}
+function predictImpact(m){
+  if(!m||m.view!=='down-the-line')return null;
+  const M=impactModel(),best=P=>ZN.reduce((a,b)=>P[b]>P[a]?b:a);
+  if(M.W&&M.useful){const p=softmax(M.W,fvec(m).map((v,j)=>(v-M.mu[j])/M.sd[j])),P={heel:0,centre:0,toe:0};M.classes.forEach((c,k)=>P[c]=p[k]);return {zone:best(P),P,source:'model',acc:M.acc,n:M.n}}
+  // starter rule until your model is trained: hands (and head) moving out toward the ball by impact
+  // = early extension -> heel; pulling the hands in -> toe. Rough, ~coaching rule of thumb.
+  const sc=(m.hands_out_at_impact_cm??0)+.5*(m.head_side_cm??0);
+  const P=sc>8?{heel:.55,centre:.35,toe:.1}:sc>4?{heel:.4,centre:.45,toe:.15}:sc<-3?{heel:.1,centre:.35,toe:.55}:{heel:.2,centre:.6,toe:.2};
+  return {zone:best(P),P,source:'starter',n:M.n};
+}
+function modelStatus(){
+  const M=impactModel(),c=M.counts,cs=ZN.map(z=>`${z} ${c[z]||0}`).join(', ');
+  if(M.n<20)return `Impact model: ${M.n} of 20 labelled shots (${cs}). Until then the impact guess is a starter rule. Label impact from tape or spray (behind view).`;
+  if(M.classes.length<2)return `Impact model: ${M.n} labelled shots, all ${M.classes[0]}. It needs some shots in other spots to learn the difference.`;
+  return `Impact model: ${M.n} labelled shots (${cs}). Right ${Math.round(M.acc*100)}% of the time on shots it hadn't seen, vs ${Math.round(M.base*100)}% by always guessing the most common spot. ${M.useful?'In use.':'Not better than guessing yet, so the starter rule is used. Keep labelling.'}`;
+}
 
 // ---------- tracker
 async function loadTracker(){
@@ -544,13 +595,14 @@ function analyse(t){
   const B=num($('#trainer').value),trained=!fileMode&&B&&det.cued&&tm(A.ix.take)-det.cued<3?B:null;
   const rec={id,n,date:today(),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),club,score:J.score,tempo_pro_percentile:J.pp,
     trainer_target_s:trained,...m,labels:{}};
+  const PI=predictImpact(m);if(PI){rec.pred_impact=PI.zone;rec.pred_impact_source=PI.source}
   last={id,n,A,m,J,clip,seq:poseSeq(A),keys:clip.length?['take','top','imp','fin'].map(k=>near(tm(A.ix[k]))):[]};
   swings.push(rec);history.push({...rec,labels:{}});saveAll();
   $('#count').textContent=swings.length;$('#replayBtn').disabled=!clip.length;$('#labelBtn').disabled=false;
-  showResult(rec,J,trained);if(!fileMode)status(`Swing ${n} measured`,'ready');
+  showResult(rec,J,trained,PI);if(!fileMode)status(`Swing ${n} measured`,'ready');
 }
 function saveAll(){store.set('session',swings);if(history.length>5000)history=history.slice(-5000);store.set('history',history);updateHome()}
-function showResult(m,J,target){
+function showResult(m,J,target,PI){
   $('#res').hidden=false;$('#res').classList.remove('mini');
   $('#rScore').textContent=J.score;$('#rLabel').textContent=`Swing ${m.n} · ${clubName(m.club)} · ${m.view==='face-on'?'face-on':'behind'}`;$('#cue').textContent=J.cue;
   const B=J.B,fo=m.view==='face-on',sg=v=>(v>0?'+':'')+v;
@@ -562,12 +614,16 @@ function showResult(m,J,target){
   T.push(['Posture',m.posture_address_deg+'→'+m.posture_impact_deg+'°','',grade(J.post,5,9)]);
   const mark={'':'✓',mid:'!',bad:'✕',info:''};
   $('#rTiles').innerHTML=T.slice(0,6).map(([l,v,x,g])=>`<div class="t ${g}"><span>${mark[g]} ${esc(l)}</span><b>${esc(v)}</b>${x?`<i>${esc(x)}</i>`:''}</div>`).join('');
+  if(PI){const seg=(z,x)=>`<rect x="${x}" y="4" width="30" height="24" rx="${z==='centre'?2:8}" fill="#ff5533" fill-opacity="${(.12+PI.P[z]*.88).toFixed(2)}" stroke="#ffffff33"/>`;
+    $('#rImp').hidden=false;$('#rImp').innerHTML=`<svg viewBox="0 0 96 32" aria-hidden="true">${seg('heel',2)}${seg('centre',33)}${seg('toe',64)}</svg><div><b>${PI.P[PI.zone]>=.5?'Likely':'Maybe'} ${PI.zone}</b> <span>${PI.source==='model'?`your model · right ${Math.round(PI.acc*100)}% of the time`:'starter guess · label impacts to train it'}</span><small>heel · centre · toe</small></div>`}
+  else $('#rImp').hidden=true;
   const pt=J.pp<=0?`Tempo quicker than all ${B.n} tour swings.`:J.pp>=100?`Tempo slower than all ${B.n} tour swings.`:J.pp<=50?`Tempo quicker than ${100-J.pp}% of ${B.n} tour swings.`:`Tempo slower than ${J.pp}% of ${B.n} tour swings.`;
   const tr=target?` Beeps: backswing ${m.backswing_s.toFixed(2)} s vs ${target.toFixed(2)}.`:'';
   $('#rCmp').textContent=pt+tr+(ref?` Your reference: ${ref.score}, ${tf(ref.tempo_ratio)}:1.`:'');
   let talk=`${J.score}. Tempo ${tf(m.tempo_ratio)} to 1. `;
   if(target){const d=m.backswing_s-target;talk+=Math.abs(d)<.08?'On the beat. ':d<0?`Backswing ${Math.round(-d*100)/100} seconds early. `:`Backswing ${Math.round(d*100)/100} seconds late. `}
   if(!fo&&m.downswing_outside_backswing_cm!=null)talk+=m.downswing_outside_backswing_cm>3?`Over the top ${Math.round(m.downswing_outside_backswing_cm)} centimetres. `:'Path good. ';
+  if(PI&&PI.zone!=='centre'&&PI.P[PI.zone]>=.5)talk+=`Likely ${PI.zone} strike. `;
   const id=m.id;say(talk+J.cue,()=>listen(id));
   dimLater();
 }
@@ -659,6 +715,7 @@ function openSession(){
   const avg=k=>{const v=S.map(s=>s[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:'–'};
   $('#sAvg').innerHTML=[['Swings',S.length],['Avg score',avg('score')],['Avg tempo',S.length?tf(avg('tempo_ratio'))+':1':'–']].map(([l,v])=>`<div class="t"><span>${l}</span><b>${esc(v)}</b></div>`).join('');
   $('#sRows').innerHTML=S.slice().reverse().map(s=>`<tr data-id="${s.id}"><td>${s.n}</td><td>${esc(clubName(s.club))}</td><td>${s.score}</td><td>${tf(s.tempo_ratio)}</td><td>${esc(s.view==='face-on'?(s.sway_cm+' sway'):(s.downswing_outside_backswing_cm??'–'))}</td><td class="lab">${esc(Object.values(s.labels||{}).join(', ')||'+ label')}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:left;color:var(--mute)">No swings yet. Tap Start and hit some balls.</td></tr>';
+  $('#sModel').textContent=modelStatus();
   $('#sRef').textContent=ref?`Reference swing: ${ref.date||''}, score ${ref.score}, tempo ${tf(ref.tempo_ratio)}:1.`:'No reference swing yet. Open Replay on a swing you like and tap Set as reference.';
 }
 $('#sRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openLabel(+tr.dataset.id)});
@@ -726,7 +783,7 @@ async function simulate(P){
 }
 window.__strike={get fps(){return fpsE},get delegate(){return landmarker&&landmarker.__d},get swings(){return swings},get history(){return history},get state(){return det.state},
   get frames(){return frames.length},get kept(){return keep.size},
-  get last(){return last&&{m:last.m,J:last.J,clip:last.clip.length,seq:last.seq.length,keys:last.keys.length}},parseLabels,simulate,drawOverlay,get VW(){return VW},get VH(){return VH},get small(){return small},get rows(){return rows},get times(){return last&&Object.fromEntries(Object.entries(last.A.ix).map(([k,i])=>[k,+last.A.R[i].t.toFixed(3)]))},get clipB(){return last&&last.clip.map(f=>f.b)},get frameB(){return frames.map(f=>f.b)}};
+  get last(){return last&&{m:last.m,J:last.J,clip:last.clip.length,seq:last.seq.length,keys:last.keys.length}},parseLabels,simulate,predictImpact,impactModel,modelStatus,setHistory(h){history=h;modelCache={key:null,M:null}},drawOverlay,get VW(){return VW},get VH(){return VH},get small(){return small},get rows(){return rows},get times(){return last&&Object.fromEntries(Object.entries(last.A.ix).map(([k,i])=>[k,+last.A.R[i].t.toFixed(3)]))},get clipB(){return last&&last.clip.map(f=>f.b)},get frameB(){return frames.map(f=>f.b)}};
 }
 </script>
 </body>
