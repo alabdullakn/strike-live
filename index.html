@@ -3,180 +3,262 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e3b2c">
+<meta name="theme-color" content="#0c0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>Strike Live</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--turf:#0e3b2c;--bg:#07120d;--ink:#eef6f1;--mute:#a6bbb0;--card:#10231a;--line:#21402f;--acc:#ff5533;--good:#3ccf8e;--warn:#ffc53d}
-*{box-sizing:border-box;min-width:0}
+:root{--bg:#0c0c0e;--card:#18181c;--card2:#222228;--line:#2e2e36;--ink:#f5f5f7;--mute:#9d9da8;--acc:#ff5533;--good:#4cc2ff;--mid:#ffcc00;--bad:#ff453a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
-button,select,input{font:inherit}
-.b{min-height:52px;padding:0 18px;border-radius:14px;border:0;font-weight:600;font-size:17px;cursor:pointer;background:var(--turf);color:var(--ink)}
-.b.acc{background:var(--acc);color:#fff}.b.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.b:disabled{opacity:.45}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-label{display:block;font-size:14px;color:var(--mute);font-weight:500}
-select,input[type=text]{display:block;width:100%;margin-top:4px;min-height:48px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0b1a13;color:var(--ink);font-size:16px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
 [hidden]{display:none!important}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
-.check{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--ink);min-height:44px}
-.check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
-.check small{color:var(--mute)}
-.lead{color:var(--mute);margin:8px 0 18px}
-.fine{color:var(--mute);font-size:13px}
-.msg{padding:12px 14px;border-radius:12px;background:var(--card);border-left:4px solid var(--acc);margin:12px 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-#setup{min-height:100%;padding:calc(env(safe-area-inset-top) + 20px) 18px calc(env(safe-area-inset-bottom) + 24px);max-width:620px;margin:0 auto}
-#setup h1{font-size:46px}
-.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:14px;color:var(--mute)}
-.howto svg{display:block;margin:0 auto 6px;width:100%;max-width:120px;height:auto}
+.b{min-height:52px;padding:0 18px;border-radius:14px;border:1px solid var(--line);font-weight:600;font-size:16px;background:var(--card2);display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.b:disabled{opacity:.4}
+.b svg{width:20px;height:20px;flex:none}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 24px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.icon-b{width:48px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.icon-b svg{width:22px;height:22px}
+.sec{margin-top:22px}
+.sec>h3{font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:48px;padding:0 16px;border-radius:24px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#111}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.fine{color:var(--mute);font-size:13px}
+.msg{padding:12px 14px;border-radius:12px;background:var(--card);border-left:4px solid var(--bad);margin:14px 0}
+.go{width:100%;min-height:68px;font-size:20px;border-radius:18px;margin-top:26px}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.links .b{font-size:15px;padding:0 8px;flex-direction:column;gap:2px;min-height:64px}
+details.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:22px}
+details.card summary{padding:14px 16px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"+";color:var(--mute);font-size:20px;line-height:1}
+details.card[open] summary::after{content:"–"}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 14px 14px;text-align:center;font-size:13px;color:var(--mute)}
+.howto svg{display:block;margin:0 auto 6px;width:100%;max-width:110px;height:auto}
 
 #live{position:fixed;inset:0;background:#000}
 #cam,#ov{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#bar{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 10px;display:flex;align-items:center;gap:10px;background:linear-gradient(#000c,#0000)}
-#status{flex:1;font-weight:600;font-size:17px}
-#count{font:700 26px "Barlow Condensed",sans-serif;color:var(--warn)}
-#mic{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--acc);color:#fff}
-#dock{position:absolute;left:0;right:0;bottom:0;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:6px;background:linear-gradient(#0000,#000c)}
-#dock .b{flex:1;min-height:48px;font-size:15px;padding:0 6px;background:#0e3b2ccc}
-#res{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 78px);background:#07120df2;border:1px solid var(--line);border-radius:18px;padding:14px;transition:opacity .3s}
+#bar{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 12px 14px;display:flex;align-items:center;gap:8px;background:linear-gradient(#000d,#0000)}
+.pill{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:20px;background:#000a;border:1px solid #ffffff22;font-weight:600;font-size:15px}
+#status{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+#dot.ready{background:var(--good)}#dot.swing{background:var(--acc)}
+#clubLive{appearance:none;-webkit-appearance:none;background:#000a;border:1px solid #ffffff22;border-radius:20px;min-height:40px;padding:0 12px;font-weight:600;font-size:15px;flex:none}
+#count{font:700 22px "Barlow Condensed",sans-serif;min-width:40px;justify-content:center}
+#mic{background:var(--acc);border-color:var(--acc)}
+#dock{position:absolute;left:0;right:0;bottom:0;padding:12px 12px calc(env(safe-area-inset-bottom) + 12px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:linear-gradient(#0000,#000d)}
+#dock .b{min-height:60px;font-size:13px;flex-direction:column;gap:3px;background:#18181ce6;padding:0 4px}
+#res{position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 92px);background:#111114f2;border:1px solid var(--line);border-radius:20px;padding:14px;transition:opacity .3s;max-width:620px;margin:0 auto}
 #res .score{display:flex;align-items:baseline;gap:10px}
-#res .score .big{font-size:58px;color:var(--acc)}
-#cue{font-size:20px;font-weight:600;margin:4px 0 10px}
+#res .score .big{font-size:60px;flex:none}
+#rLabel{color:var(--mute);font-size:14px}
+#cue{font-size:19px;font-weight:600;margin:2px 0 12px;line-height:1.3}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.t{background:var(--card);border-radius:12px;padding:8px 10px;border-left:5px solid var(--good)}
-.t.bad{border-left-color:var(--acc)}.t.mid{border-left-color:var(--warn)}.t.info{border-left-color:var(--line)}
-.t span{display:block;font-size:12px;color:var(--mute)}.t b{font:700 26px/1.1 "Barlow Condensed",sans-serif}
-.cmp{font-size:13px;color:var(--mute);margin-top:8px}
+.t{background:var(--card2);border-radius:12px;padding:8px 10px;border-top:4px solid var(--good)}
+.t.mid{border-top-color:var(--mid)}.t.bad{border-top-color:var(--bad)}.t.info{border-top-color:var(--line)}
+.t span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t b{font:700 24px/1.15 "Barlow Condensed",sans-serif;display:block;white-space:nowrap}
+.t i{font-style:normal;font-size:12px;color:var(--mute);display:block}
+.cmp{font-size:13px;color:var(--mute);margin-top:10px}
+#res.mini{padding:10px 14px;cursor:pointer}#res.mini .tiles,#res.mini .cmp{display:none}#res.mini .score .big{font-size:36px}#res.mini #cue{font-size:15px;margin:0}
+#res.mini #rLabel::after{content:' · tap for details'}
 
-.panel{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 20px)}
-.panel .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.panel h2{font-size:32px}
-#label{z-index:5}
-#rp{display:block;width:100%;max-height:60vh;object-fit:contain;background:#000;border-radius:14px}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.panel{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:4}
+.panel .top{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.panel .body{padding:14px 16px calc(env(safe-area-inset-bottom) + 24px);max-width:640px;margin:0 auto}
+.panel h2{font-size:30px}
+#label{z-index:6}#settings{z-index:7}
+.field{display:block;margin-top:16px}
+.field>span{display:block;font-size:14px;color:var(--mute);font-weight:500;margin-bottom:6px}
+.field input[type=text]{width:100%;min-height:50px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:17px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;border-bottom:1px solid var(--line);cursor:pointer;padding:6px 0}
+.sw small{display:block;color:var(--mute);font-size:13px}
+.sw input{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;flex:none;transition:background .2s;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--acc)}.sw input:checked::after{transform:translateX(20px)}
+.sw input:disabled{opacity:.4;background:var(--line)}.sw input:disabled::after{transform:none}
+
+#rp{display:block;width:100%;max-height:58vh;object-fit:contain;background:#000;border-radius:14px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
 .strip canvas{width:100%;border-radius:8px;background:#000}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1 1 120px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--mute);font-weight:500}
 .scroll{overflow-x:auto}
 #sRows tr{cursor:pointer}
-.avg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
-.lh{font:600 17px Inter,sans-serif;margin:16px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:46px;padding:0 16px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.face{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:360px;aspect-ratio:2/1;background:#2b3a33;border-radius:40px 60px 30px 24px;padding:10px}
-.face button{border:1px dashed #6f8a7c;background:transparent;color:var(--mute);border-radius:10px;font-size:13px;cursor:pointer;min-height:44px}
-.face button[aria-pressed=true]{background:var(--acc);color:#fff;border-style:solid}
+#sRows td.lab{color:var(--mute);max-width:110px;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.avg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.avg .t{border-top-color:var(--line)}
+.lh{font:600 16px Inter,sans-serif;margin:20px 0 10px}
+.face{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:360px;aspect-ratio:2/1;background:#2a2a30;border-radius:40px 60px 30px 24px;padding:10px}
+.face button{border:1px dashed #77778a;background:transparent;color:var(--mute);border-radius:10px;font-size:13px;min-height:44px}
+.face button[aria-pressed=true]{background:var(--acc);color:#fff;border-style:solid;border-color:var(--acc)}
 .chart{background:var(--card);border-radius:14px;padding:12px;margin:10px 0}
 .chart h3{font:600 16px Inter,sans-serif;margin:0 0 2px}
 .chart p{margin:0 0 6px;font-size:13px;color:var(--mute)}
 .chart svg{display:block;width:100%;height:150px;overflow:visible}
+#pClub{margin-bottom:6px}
 .tip{position:fixed;pointer-events:none;background:#000e;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;z-index:9}
-@media(prefers-reduced-motion:reduce){#res{transition:none}}
+@media(prefers-reduced-motion:reduce){#res,.sw input,.sw input::after{transition:none}}
 </style>
 </head>
 <body>
 
 <section id="setup">
-  <h1>Strike Live</h1>
-  <p class="lead">Phone on a stick, hit balls. Every swing is measured on the spot, compared with tour swings and read out loud.</p>
+ <div class="wrap">
+  <div class="head">
+    <h1 style="font-size:42px">Strike Live</h1>
+    <button class="icon-b" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5" fill="#18181c"/><circle cx="15" cy="17" r="2.5" fill="#18181c"/></svg></button>
+  </div>
+  <p class="hint" style="margin-top:6px">Phone behind you, hit balls, hear your feedback.</p>
 
-  <div class="card">
-    <div class="howto">
-      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#10231a"/><line x1="20" y1="80" x2="100" y2="80" stroke="#3ccf8e" stroke-width="3"/><circle cx="85" cy="76" r="4" fill="#fff"/><circle cx="48" cy="26" r="7" fill="#eef6f1"/><path d="M48 33 L44 58 L38 80 M44 58 L50 80 M46 40 L70 62" stroke="#eef6f1" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="30" width="7" height="12" rx="2" fill="#ff5533"/><line x1="11" y1="42" x2="11" y2="80" stroke="#ff5533" stroke-width="2"/></svg>Behind your hands, pointing at the target. Or face-on, in front of you</div>
-      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#10231a"/><rect x="42" y="12" width="36" height="66" rx="6" fill="none" stroke="#eef6f1" stroke-width="3"/><circle cx="60" cy="26" r="5" fill="#eef6f1"/><path d="M60 31 L58 50 L54 70 M58 50 L63 70" stroke="#eef6f1" stroke-width="3" fill="none"/></svg>About 3 m away at hip height, whole body in the frame</div>
-      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#10231a"/><path d="M30 60 Q60 10 90 60" stroke="#ff5533" stroke-width="4" fill="none"/><text x="60" y="82" fill="#eef6f1" font-size="16" text-anchor="middle" font-family="Inter">3 : 1</text></svg>Hit. Feedback about 1 s after your finish</div>
+  <div class="sec"><h3>Club</h3>
+    <div class="chips" data-for="club">
+      <button data-v="Driver">Driver</button><button data-v="Wood">Wood</button><button data-v="Hybrid">Hybrid</button><button data-v="Long iron">4–5 iron</button><button data-v="Mid iron">6–7 iron</button><button data-v="Short iron">8–9 iron</button><button data-v="Wedge">Wedge</button>
     </div>
   </div>
 
-  <div class="grid">
-    <label>Hand<select id="hand"><option value="RH">Right-handed</option><option value="LH">Left-handed</option></select></label>
-    <label>Your height (cm)<input id="height" type="text" inputmode="numeric" value="175"></label>
-    <label>Club<select id="club"><option>Driver</option><option>Wood</option><option>Hybrid</option><option>Long iron</option><option selected>Mid iron</option><option>Short iron</option><option>Wedge</option></select></label>
-    <label>Compare with<select id="sex"><option value="m">Men's tour swings</option><option value="f">Women's tour swings</option></select></label>
-    <label>Tracker<select id="model"><option value="full">Accurate</option><option value="lite">Fast (older phones)</option></select></label>
-    <label>Tempo trainer<select id="trainer"><option value="off">Off</option><option value="0.70">Quick (0.70 s back)</option><option value="0.80">Tour (0.80 s back)</option><option value="0.90">Smooth (0.90 s back)</option></select></label>
+  <div class="sec"><h3>Tempo beeps</h3>
+    <div class="chips" data-for="trainer">
+      <button data-v="off">Off</button><button data-v="0.70">Quick</button><button data-v="0.80">Tour</button><button data-v="0.90">Smooth</button>
+    </div>
+    <p class="hint" id="trainHint"></p>
   </div>
-  <label class="check"><input type="checkbox" id="voice" checked> Read feedback out loud</label>
-  <label class="check"><input type="checkbox" id="listen"> Voice labels <small>say "good", "heel", "thin", "pushed"… after each shot</small></label>
 
-  <div class="row" style="margin-top:12px"><button class="b acc" id="start">Start camera</button></div>
-  <div class="row" style="margin-top:10px">
-    <label class="b ghost" style="display:flex;align-items:center;justify-content:center" for="file">Test with a video</label>
-    <button class="b ghost" id="openSession">Session</button>
-    <button class="b ghost" id="openProgress">Progress</button>
-  </div>
-  <input id="file" type="file" accept="video/*" hidden>
+  <button class="b pri go" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Start</button>
   <div class="msg" id="err" hidden></div>
-  <p class="fine" id="offline"></p>
-  <p class="fine">Runs on your phone: no video leaves the device, swings are saved on this phone only.<br>Tour tempo benchmarks: GolfDB, McNally et al. 2019 (CC BY-NC 4.0), 1,400 tour swings.</p>
+
+  <div class="links">
+    <button class="b" id="openSession"><b>Session</b><span class="fine" id="sessCount">0 swings</span></button>
+    <button class="b" id="openProgress"><b>Progress</b><span class="fine">by day</span></button>
+    <label class="b" for="file"><b>Test video</b><span class="fine">from photos</span></label>
+  </div>
+  <input id="file" type="file" accept="video/*" class="sr">
+
+  <details class="card" id="howto">
+    <summary>How to set up the phone</summary>
+    <div class="howto">
+      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><line x1="20" y1="80" x2="100" y2="80" stroke="#9d9da8" stroke-width="3"/><circle cx="85" cy="76" r="4" fill="#fff"/><circle cx="48" cy="26" r="7" fill="#f5f5f7"/><path d="M48 33 L44 58 L38 80 M44 58 L50 80 M46 40 L70 62" stroke="#f5f5f7" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="30" width="7" height="12" rx="2" fill="#ff5533"/><line x1="11" y1="42" x2="11" y2="80" stroke="#ff5533" stroke-width="2"/></svg>Behind your hands, pointing at the target. Or in front of you</div>
+      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><rect x="42" y="12" width="36" height="66" rx="6" fill="none" stroke="#f5f5f7" stroke-width="3"/><circle cx="60" cy="26" r="5" fill="#f5f5f7"/><path d="M60 31 L58 50 L54 70 M58 50 L63 70" stroke="#f5f5f7" stroke-width="3" fill="none"/></svg>About 3 m away, hip height, whole body in the picture</div>
+      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><path d="M30 60 Q60 10 90 60" stroke="#ff5533" stroke-width="4" fill="none"/><text x="60" y="82" fill="#f5f5f7" font-size="16" text-anchor="middle" font-family="Inter">3 : 1</text></svg>Swing. Feedback about 1 s after your finish</div>
+    </div>
+  </details>
+  <p class="fine" id="offline" style="margin-top:16px"></p>
+  <p class="fine">Everything runs on this phone; no video is uploaded. Tour tempo: GolfDB, McNally et al. 2019 (CC BY-NC 4.0).</p>
+ </div>
 </section>
+
+<section id="settings" class="panel" hidden>
+  <div class="top"><h2>Settings</h2><button class="b pri" id="setClose">Done</button></div>
+  <div class="body">
+    <div class="sec" style="margin-top:4px"><h3>You</h3>
+      <div class="chips" data-for="hand"><button data-v="RH">Right-handed</button><button data-v="LH">Left-handed</button></div>
+      <label class="field"><span>Height (cm)</span><input id="height" type="text" inputmode="numeric" value="175"></label>
+    </div>
+    <div class="sec"><h3>Compare with</h3>
+      <div class="chips" data-for="sex"><button data-v="m">Men's tour</button><button data-v="f">Women's tour</button></div>
+    </div>
+    <div class="sec"><h3>Tracker</h3>
+      <div class="chips" data-for="model"><button data-v="full">Accurate</button><button data-v="lite">Fast</button></div>
+      <p class="hint">Use Fast if the screen says the fps is low.</p>
+    </div>
+    <div class="sec"><h3>Sound</h3>
+      <label class="sw"><span>Read feedback out loud</span><input type="checkbox" id="voice" checked></label>
+      <label class="sw"><span>Voice labels<small id="listenNote">After the read-out, say "good", "heel", "thin", "pushed"…</small></span><input type="checkbox" id="listen"></label>
+    </div>
+  </div>
+</section>
+<select id="hand" class="sr" tabindex="-1" aria-hidden="true"><option value="RH">RH</option><option value="LH">LH</option></select>
+<select id="club" class="sr" tabindex="-1" aria-hidden="true"><option>Driver</option><option>Wood</option><option>Hybrid</option><option>Long iron</option><option selected>Mid iron</option><option>Short iron</option><option>Wedge</option></select>
+<select id="sex" class="sr" tabindex="-1" aria-hidden="true"><option value="m">m</option><option value="f">f</option></select>
+<select id="model" class="sr" tabindex="-1" aria-hidden="true"><option value="full">full</option><option value="lite">lite</option></select>
+<select id="trainer" class="sr" tabindex="-1" aria-hidden="true"><option value="off">off</option><option value="0.70">0.70</option><option value="0.80">0.80</option><option value="0.90">0.90</option></select>
 
 <section id="live" hidden>
   <video id="cam" playsinline muted></video>
   <canvas id="ov"></canvas>
-  <div id="bar"><span id="status">Loading tracker…</span><span id="mic" hidden>listening</span><span id="count">0</span></div>
+  <div id="bar">
+    <div class="pill" style="flex:1;min-width:0"><span id="dot"></span><span id="status">Loading tracker…</span></div>
+    <span class="pill" id="mic" hidden aria-label="Listening">🎤</span>
+    <select id="clubLive" aria-label="Club"></select>
+    <span class="pill" id="count" aria-label="Swings">0</span>
+  </div>
   <div id="res" hidden>
-    <div class="score"><span class="big" id="rScore"></span><span id="rLabel" style="color:var(--mute)"></span></div>
+    <div class="score"><span class="big" id="rScore"></span><span id="rLabel"></span></div>
     <div id="cue"></div>
     <div class="tiles" id="rTiles"></div>
     <div class="cmp" id="rCmp"></div>
   </div>
   <div id="dock">
-    <button class="b" id="labelBtn" disabled>Label</button>
-    <button class="b" id="replayBtn" disabled>Replay</button>
-    <button class="b" id="sessBtn">Session</button>
-    <button class="b" id="stopBtn">Stop</button>
+    <button class="b" id="labelBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Label</button>
+    <button class="b" id="replayBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.5 15a9 9 0 1 0 2.1-9.4L1 10"/></svg>Replay</button>
+    <button class="b" id="sessBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Session</button>
+    <button class="b" id="stopBtn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
   </div>
 </section>
 
 <section id="replay" class="panel" hidden>
-  <div class="top"><h2>Replay</h2><button class="b ghost" id="rpClose">Close</button></div>
-  <canvas id="rp"></canvas>
-  <label class="check"><input type="checkbox" id="ghost" checked> Show my reference swing as a ghost</label>
-  <div class="row"><button class="b" id="rpPlay">Play slow-mo</button><button class="b" id="rpSave">Save clip</button><button class="b ghost" id="rpRef">Set as reference</button></div>
-  <p class="fine">Blue = backswing hands, red = downswing hands. Red outside blue means over the top. White ghost = your reference swing.</p>
-  <div class="strip" id="rpStrip"></div>
-  <p class="fine" id="rpMsg"></p>
+  <div class="top"><h2>Replay</h2><button class="b" id="rpClose">Close</button></div>
+  <div class="body">
+    <canvas id="rp"></canvas>
+    <div class="legend"><span><i style="background:#4cc2ff"></i>Backswing hands</span><span><i style="background:#ff5533"></i>Downswing hands</span><span id="ghostKey"><i style="background:#fff"></i>Reference swing</span></div>
+    <label class="sw"><span>Show reference swing<small id="ghostNote"></small></span><input type="checkbox" id="ghost" checked></label>
+    <div class="row"><button class="b pri" id="rpPlay">Play slow-mo</button><button class="b" id="rpSave">Save clip</button><button class="b" id="rpRef">Set as reference</button></div>
+    <p class="fine">Orange outside blue = over the top.</p>
+    <div class="strip" id="rpStrip"></div>
+    <p class="fine" id="rpMsg"></p>
+  </div>
 </section>
 
 <section id="label" class="panel" hidden>
-  <div class="top"><h2 id="lTitle">Label shot</h2><button class="b ghost" id="lClose">Done</button></div>
-  <p class="fine" style="margin-top:0">Labels teach your personal model. Impact needs tape or foot-powder spray on the face.</p>
-  <h3 class="lh">How was it?</h3><div class="chips" data-k="rating"><button data-v="good">👍 Good</button><button data-v="bad">👎 Bad</button></div>
-  <h3 class="lh">Contact</h3><div class="chips" data-k="contact"><button data-v="fat">Fat</button><button data-v="solid">Solid</button><button data-v="thin">Thin</button><button data-v="top">Topped</button></div>
-  <h3 class="lh">Start direction</h3><div class="chips" data-k="start"><button data-v="left">Left</button><button data-v="straight">Straight</button><button data-v="right">Right</button></div>
-  <h3 class="lh">Curve</h3><div class="chips" data-k="curve"><button data-v="left">Curves left</button><button data-v="none">Straight</button><button data-v="right">Curves right</button></div>
-  <h3 class="lh">Impact on the face</h3>
-  <div class="face" id="lFace"></div>
-  <p class="fine" id="lFaceNote"></p>
+  <div class="top"><h2 id="lTitle">Label shot</h2><button class="b pri" id="lClose">Done</button></div>
+  <div class="body">
+    <p class="fine" style="margin-top:0">Labels teach your personal model. Tap again to clear.</p>
+    <h3 class="lh">How was it?</h3><div class="chips" data-k="rating"><button data-v="good">Good</button><button data-v="bad">Bad</button></div>
+    <h3 class="lh">Contact</h3><div class="chips" data-k="contact"><button data-v="fat">Fat</button><button data-v="solid">Solid</button><button data-v="thin">Thin</button><button data-v="top">Topped</button></div>
+    <h3 class="lh">Start direction</h3><div class="chips" data-k="start"><button data-v="left">Left</button><button data-v="straight">Straight</button><button data-v="right">Right</button></div>
+    <h3 class="lh">Curve</h3><div class="chips" data-k="curve"><button data-v="left">Curves left</button><button data-v="none">Straight</button><button data-v="right">Curves right</button></div>
+    <h3 class="lh">Impact on the face <span class="fine">(tape or foot spray)</span></h3>
+    <div class="face" id="lFace"></div>
+    <p class="fine" id="lFaceNote"></p>
+  </div>
 </section>
 
 <section id="session" class="panel" hidden>
-  <div class="top"><h2>Session</h2><button class="b ghost" id="sClose">Close</button></div>
-  <div class="avg" id="sAvg"></div>
-  <div class="scroll"><table><thead><tr><th>#</th><th>Time</th><th>Score</th><th>Tempo</th><th>Path/sway</th><th>Head cm</th><th>Labels</th></tr></thead><tbody id="sRows"></tbody></table></div>
-  <div class="row" style="margin-top:14px"><button class="b" id="sCsv">Download CSV</button><button class="b" id="sJson">Training file</button><button class="b ghost" id="sNew">New session</button></div>
-  <p class="fine" id="sRef"></p>
+  <div class="top"><h2>Session</h2><button class="b" id="sClose">Close</button></div>
+  <div class="body">
+    <div class="avg" id="sAvg"></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Club</th><th>Score</th><th>Tempo</th><th>Path</th><th>Labels</th></tr></thead><tbody id="sRows"></tbody></table></div>
+    <div class="row"><button class="b" id="sCsv">Download CSV</button><button class="b" id="sJson">Training file</button><button class="b" id="sNew">New session</button></div>
+    <p class="fine" id="sRef"></p>
+  </div>
 </section>
 
 <section id="progress" class="panel" hidden>
-  <div class="top"><h2>Progress</h2><button class="b ghost" id="pClose">Close</button></div>
-  <label style="max-width:240px">Club<select id="pClub"><option value="">All clubs</option></select></label>
-  <div id="pCharts"></div>
-  <h3 class="lh">By day</h3>
-  <div class="scroll"><table><thead><tr><th>Day</th><th>Swings</th><th>Score</th><th>Tempo</th><th>Path cm</th><th>Head cm</th></tr></thead><tbody id="pRows"></tbody></table></div>
+  <div class="top"><h2>Progress</h2><button class="b" id="pClose">Close</button></div>
+  <div class="body">
+    <div class="chips" id="pClub"></div>
+    <div id="pCharts"></div>
+    <h3 class="lh">By day</h3>
+    <div class="scroll"><table><thead><tr><th>Day</th><th>Swings</th><th>Score</th><th>Tempo</th><th>Path cm</th><th>Head cm</th></tr></thead><tbody id="pRows"></tbody></table></div>
+  </div>
 </section>
 <div class="tip" id="tip" hidden></div>
 
@@ -190,26 +272,42 @@ const TV='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.2.3';
 const MODEL=k=>`https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_${k}/float16/1/pose_landmarker_${k}.task`;
 const store={get(k,d){try{const v=localStorage.getItem('sl_live_'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('sl_live_'+k,JSON.stringify(v))}catch{}}};
 const today=()=>{const d=new Date(),p=v=>String(v).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`};
+const tf=v=>v==null||v===''?'–':(+v).toFixed(1);
+const CLUBNAME={'Long iron':'4–5 iron','Mid iron':'6–7 iron','Short iron':'8–9 iron'},clubName=v=>CLUBNAME[v]||v||'';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
-// ---------- settings
+// ---------- settings: hidden selects hold the values, chip rows drive them
 const SET=['hand','height','club','model','sex','trainer'];
 const prefs=store.get('prefs',{});
-for(const id of SET)if(prefs[id]!=null)$('#'+id).value=prefs[id];
+for(const id of SET){const el=$('#'+id),v=prefs[id];if(v==null)continue;if(el.options&&![...el.options].some(o=>o.value===v))continue;el.value=v}
 for(const id of ['voice','listen'])if(prefs[id]!=null)$('#'+id).checked=prefs[id];
+if(!SR){$('#listen').checked=false;$('#listen').disabled=true;$('#listenNote').textContent='Not supported in this browser'}
 const savePrefs=()=>{const o={};for(const id of SET)o[id]=$('#'+id).value;o.voice=$('#voice').checked;o.listen=$('#listen').checked;store.set('prefs',o)};
-for(const id of [...SET,'voice','listen'])$('#'+id).addEventListener('change',savePrefs);
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){$('#listen').checked=false;$('#listen').disabled=true;$('#listen').parentElement.querySelector('small').textContent='not supported in this browser'}
+function syncChips(){
+  for(const g of document.querySelectorAll('.chips[data-for]'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',$('#'+g.dataset.for).value===b.dataset.v);
+  $('#clubLive').value=$('#club').value;
+  const tr=num($('#trainer').value);
+  $('#trainHint').textContent=tr?`Beep, ${tr.toFixed(2)} s to the top, ${(tr/3).toFixed(2)} s down. Starts when you're still at address.`:'Three beeps at the tour 3:1 rhythm. Swing with them.';
+}
+function setVal(id,v){$('#'+id).value=v;savePrefs();syncChips()}
+for(const g of document.querySelectorAll('.chips[data-for]'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVal(g.dataset.for,b.dataset.v)});
+$('#clubLive').innerHTML=[...$('#club').options].map(o=>`<option value="${esc(o.value)}">${esc(clubName(o.value))}</option>`).join('');
+$('#clubLive').onchange=e=>setVal('club',e.target.value);
+for(const id of ['height','voice','listen'])$('#'+id).addEventListener('change',savePrefs);
+$('#openSettings').onclick=()=>{$('#settings').hidden=false};
+$('#setClose').onclick=()=>{const h=num($('#height').value);if(!h||h<120||h>230)$('#height').value=175;savePrefs();$('#settings').hidden=true};
+if(!store.get('seen',false)){$('#howto').open=true;store.set('seen',true)}
+syncChips();
 const err=m=>{$('#err').hidden=!m;$('#err').textContent=m||''};
 
 // ---------- offline (service worker caches the app, tracker and model)
 if('serviceWorker' in navigator&&location.protocol==='https:'){
-  navigator.serviceWorker.register('sw.js').then(()=>caches.open('strike-live-v3').then(c=>c.keys()).then(k=>{
-    $('#offline').textContent=k.some(r=>r.url.includes('pose_landmarker'))?'Ready offline: tracker saved on this phone.':'Start the camera once with internet to make it work offline.'})).catch(()=>{});
+  navigator.serviceWorker.register('sw.js').then(()=>caches.open('strike-live-v4').then(c=>c.keys()).then(k=>{
+    $('#offline').textContent=k.some(r=>r.url.includes('pose_landmarker'))?'Works offline: the tracker is saved on this phone.':'Start once with internet to make it work offline.'})).catch(()=>{});
 }
 
 // ---------- state
-let landmarker=null,stream=null,running=false,wake=null,lastVT=-1,fileMode=false,fpsE=0,lastT=0;
+let landmarker=null,stream=null,running=false,wake=null,lastVT=-1,fileMode=false,fpsE=0,lastT=0,VW=0,VH=0;
 const rows=[],frames=[],keep=new Set();
 let det={state:'ready',tUp:0,tDown:0,tDone:0,cued:0};
 let swings=store.get('session',[]),history=store.get('history',[]),last=null,ref=store.get('ref',null);
@@ -218,7 +316,7 @@ const small=document.createElement('canvas'),sc=small.getContext('2d');
 const JOINTS=[0,11,12,13,14,15,16,23,24,25,26,27,28];
 const BONES=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
 
-// ---------- measurements (same maths as Strike Lab, plus face-on metrics)
+// ---------- measurements (same maths as Strike Lab and simcam, plus face-on metrics)
 function metrics(R0,W,H,hcm,hand){
   const R=R0.filter(r=>r.lm),n=R.length;if(n<20)return null;
   const t=R.map(r=>r.t),pt=(r,i)=>[r.lm[i][0]*W,r.lm[i][1]*H],mid=(r,a,b)=>{const p=pt(r,a),q=pt(r,b);return[(p[0]+q[0])/2,(p[1]+q[1])/2]};
@@ -229,6 +327,7 @@ function metrics(R0,W,H,hcm,hand){
   const cm=px=>px/body*hcm,dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
   let lo=0;while(lo<n&&hands[lo][1]>nose[lo][1])lo++;if(lo>=n)return null;
   let top=lo;for(let k=lo;k<n;k++){if(hands[k][1]<hands[top][1])top=k;if(hands[k][1]>hands[top][1]+.3*body)break}
+  {let a=top,b=top;const lim=hands[top][1]+.02*body;while(a>0&&hands[a-1][1]<=lim)a--;while(b+1<n&&hands[b+1][1]<=lim)b++;const tm=(t[a]+t[b])/2;let best=a;for(let j=a;j<=b;j++)if(Math.abs(t[j]-tm)<Math.abs(t[best]-tm))best=j;top=best} // middle of the pause at the top
   let pre=[];for(let j=0;j<top;j++){const d=t[top]-t[j];if(d>=.8&&d<=1.2)pre.push(j)}
   if(!pre.length)pre=[0,1,2].filter(j=>j<top);if(!pre.length)return null;
   const base=[med(pre.map(j=>hands[j][0])),med(pre.map(j=>hands[j][1]))];
@@ -236,7 +335,7 @@ function metrics(R0,W,H,hcm,hand){
   let imp=top;for(let j=top;j<n&&t[j]-t[top]<=.45;j++)if(hands[j][1]>hands[imp][1])imp=j;
   let fin=imp;while(fin+1<n&&t[fin+1]-t[imp]<=1.2)fin++;
   const back=t[top]-t[take],down=t[imp]-t[top];if(back<=0||down<=0)return null;
-  let vmax=0;for(let j=top+1;j<=Math.min(n-1,imp+1);j++)vmax=Math.max(vmax,dist(hands[j],hands[j-1])/(t[j]-t[j-1]));
+  let vmax=0;for(let j=top+1;j<=Math.min(n-1,imp+1);j++)vmax=Math.max(vmax,dist(hands[j],hands[j-1])/Math.max(1e-6,t[j]-t[j-1]));
   const spine=k=>Math.atan2(Math.abs(sh[k][0]-hip[k][0]),hip[k][1]-sh[k][1])*D;
   const dball=hands[take][0]-hip[take][0],dtl=Math.abs(dball)>.08*body,dir=Math.sign(dball)||1;
   let ott=null;
@@ -245,7 +344,6 @@ function metrics(R0,W,H,hcm,hand){
     for(let j=top+1;j<=imp;j++){const y=hands[j][1];if(y<yT+.25*(yB-yT)||y>yT+.75*(yB-yT))continue;
       for(let q=lowB;q<top;q++){const a=hands[q],b=hands[q+1];if((a[1]-y)*(b[1]-y)<=0&&a[1]!==b[1]){const xb=a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]);off.push((hands[j][0]-xb)*dir);break}}}
     if(off.length)ott=cm(off.reduce((s,v)=>s+v,0)/off.length)}
-  // face-on: camera faces the golfer, the target is on image-right for a right-hander
   const tg=hand==='LH'?-1:1,r1=v=>Math.round(v*10)/10;
   const fo=dtl?{}:{sway_cm:r1(cm((hip[top][0]-hip[take][0])*-tg)),shift_cm:r1(cm((hip[imp][0]-hip[take][0])*tg)),head_toward_target_cm:r1(cm((nose[imp][0]-nose[take][0])*tg))};
   return {ix:{take,top,imp,fin},R,W,H,hands,base,hip,body,dtl,
@@ -259,12 +357,12 @@ function metrics(R0,W,H,hcm,hand){
 // ---------- tour benchmarks (GolfDB: tempo-ratio percentiles 0,5,…,100)
 const BENCH={"m_driver":{"n":512,"pct":[2.07,2.53,2.67,2.81,2.89,3.0,3.01,3.12,3.14,3.22,3.29,3.38,3.46,3.57,3.71,3.85,4.0,4.31,4.58,5.0,10.0],"back":0.83},"m_fairway":{"n":116,"pct":[2.25,2.54,2.64,2.75,2.78,2.86,2.93,3.0,3.11,3.14,3.19,3.25,3.29,3.33,3.38,3.49,3.52,3.66,4.0,4.16,5.0],"back":0.8},"m_iron":{"n":133,"pct":[2.19,2.33,2.43,2.49,2.56,2.62,2.71,2.75,2.83,2.87,2.88,2.96,3.0,3.11,3.17,3.29,3.38,3.61,3.83,4.15,6.72],"back":0.77},"m_all":{"n":783,"pct":[2.07,2.46,2.61,2.71,2.81,2.88,2.97,3.0,3.1,3.14,3.19,3.28,3.33,3.43,3.52,3.68,3.86,4.07,4.41,4.86,10.0],"back":0.8},"f_driver":{"n":440,"pct":[2.4,2.85,2.98,3.05,3.22,3.29,3.37,3.44,3.58,3.71,3.82,3.95,4.08,4.2,4.33,4.43,4.63,4.83,5.16,5.72,8.39],"back":1.03},"f_fairway":{"n":46,"pct":[2.56,2.76,3.05,3.11,3.14,3.19,3.25,3.34,3.43,3.43,3.49,3.55,3.62,3.84,3.91,4.09,4.29,4.38,4.71,4.86,5.0],"back":0.93},"f_iron":{"n":96,"pct":[2.45,2.75,3.0,3.06,3.14,3.24,3.25,3.36,3.4,3.54,3.62,3.75,3.93,4.07,4.12,4.27,4.3,4.42,4.57,5.34,6.05],"back":0.97},"f_all":{"n":617,"pct":[2.4,2.8,3.0,3.04,3.2,3.25,3.34,3.43,3.56,3.62,3.75,3.88,4.0,4.12,4.27,4.38,4.5,4.71,5.0,5.53,8.39],"back":1.0}};
 const CLUBMAP={'Driver':'driver','Wood':'fairway','Hybrid':'fairway','Long iron':'iron','Mid iron':'iron','Short iron':'iron','Wedge':'iron'};
-const bench=()=>{const sx=$('#sex').value;return BENCH[sx+'_'+(CLUBMAP[$('#club').value]||'all')]||BENCH[sx+'_all']};
+const benchFor=club=>{const sx=$('#sex').value;return BENCH[sx+'_'+(CLUBMAP[club]||'all')]||BENCH[sx+'_all']};
 function pctOf(v,b){const P=b.pct;if(v<=P[0])return 0;if(v>=P[20])return 100;for(let i=0;i<20;i++)if(v<=P[i+1])return Math.round(5*(i+(v-P[i])/Math.max(1e-6,P[i+1]-P[i])));return 100}
 
 // ---------- score + one coaching cue
-function judge(m){
-  const B=bench(),head=Math.hypot(m.head_side_cm,m.head_up_cm),post=Math.abs(m.posture_address_deg-m.posture_impact_deg),fo=m.view==='face-on';
+function judge(m,club){
+  const B=benchFor(club),head=Math.hypot(m.head_side_cm,m.head_up_cm),post=Math.abs(m.posture_address_deg-m.posture_impact_deg),fo=m.view==='face-on';
   const P=[
     ['tempo',m.tempo_ratio<B.pct[2]?(B.pct[2]-m.tempo_ratio)*15:m.tempo_ratio>B.pct[18]?(m.tempo_ratio-B.pct[18])*10:0,m.tempo_ratio<B.pct[10]?`Slower back. Tour players take about ${B.back} seconds to the top.`:'A touch quicker going back.'],
     ['path',m.downswing_outside_backswing_cm==null?0:Math.max(0,m.downswing_outside_backswing_cm-3)*2.5,'Over the top. Let your hands drop toward your back pocket before you turn.'],
@@ -287,11 +385,12 @@ async function loadTracker(){
   const {FilesetResolver,PoseLandmarker}=await import(TV+'/vision_bundle.mjs');
   const fs=await FilesetResolver.forVisionTasks(TV+'/wasm');
   const opts=d=>({baseOptions:{modelAssetPath:MODEL($('#model').value),delegate:d},runningMode:'VIDEO',numPoses:1,minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
-  try{const l=await PoseLandmarker.createFromOptions(fs,opts('GPU'));l.__d='GPU';return l}catch{const l=await PoseLandmarker.createFromOptions(fs,opts('CPU'));l.__d='CPU';return l}
+  let l;try{l=await PoseLandmarker.createFromOptions(fs,opts('GPU'));l.__d='GPU'}catch{l=await PoseLandmarker.createFromOptions(fs,opts('CPU'));l.__d='CPU'}
+  l.__m=$('#model').value;return l;
 }
 
 // ---------- audio: speech, beeps, listening
-let actx=null;
+let actx=null,rec=null;
 function unlockAudio(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}if($('#voice').checked&&'speechSynthesis' in window){try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch{}}}
 function beep(at,f){if(!actx)return;const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;o.connect(g);g.connect(actx.destination);
   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.6,at+.01);g.gain.exponentialRampToValueAtTime(.001,at+.12);o.start(at);o.stop(at+.15)}
@@ -300,7 +399,6 @@ function say(text,then){
   const u=new SpeechSynthesisUtterance(text);u.rate=1.05;let done=false;const fin=()=>{if(done)return;done=true;then&&then()};
   u.onend=fin;u.onerror=fin;setTimeout(fin,9000);try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch{fin()}
 }
-// spoken label words -> labels
 function parseLabels(text,hand){
   const w=' '+text.toLowerCase().replace(/[^a-z ]/g,' ')+' ',has=re=>re.test(w),L={};
   if(has(/ (good|great|nice|pure|flush|perfect) /))L.rating='good';if(has(/ (bad|terrible|awful|horrible|miss) /))L.rating='bad';
@@ -313,43 +411,56 @@ function parseLabels(text,hand){
   if(has(/ (draw|hook|hooked) /))L.curve=lft;else if(has(/ (fade|slice|sliced) /))L.curve=rgt;
   return L;
 }
-function listen(){
-  if(!SR||!$('#listen').checked||fileMode)return;
+function stopListening(){try{rec&&rec.abort()}catch{}rec=null;$('#mic').hidden=true}
+function listen(id){
+  if(!SR||!$('#listen').checked||fileMode||!running)return;
+  stopListening();
   try{
-    const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;r.continuous=false;
-    $('#mic').hidden=false;const off=()=>{$('#mic').hidden=true};
+    const r=new SR();rec=r;r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;r.continuous=false;
+    $('#mic').hidden=false;const off=()=>{if(rec===r){rec=null;$('#mic').hidden=true}};
     r.onresult=e=>{const txt=[...e.results[0]].map(a=>a.transcript).join(' ');const L=parseLabels(txt,$('#hand').value);
-      if(Object.keys(L).length&&last){applyLabels(last.id,L);say('Saved. '+Object.values(L).join(', ').replace(/-/g,' '))}};
-    r.onend=off;r.onerror=off;r.start();setTimeout(()=>{try{r.stop()}catch{}},7000);
+      if(Object.keys(L).length){applyLabels(id,L);say('Saved. '+Object.values(L).join(', ').replace(/-/g,' '))}};
+    r.onend=off;r.onerror=off;r.start();setTimeout(()=>{if(rec===r)try{r.stop()}catch{}},7000);
   }catch{$('#mic').hidden=true}
 }
 
 // ---------- start / stop
+function resetDetect(){rows.length=0;for(const f of frames)if(!keep.has(f))f.b.close();frames.length=0;fpsE=0;lastT=0;lastVT=-1;lastFrameT=-1;det={state:'ready',tUp:0,tDown:0,tDone:0,cued:0}}
+let session=0;
 async function begin(src){
+  if(running)return;const my=++session;
   err('');savePrefs();unlockAudio();
-  $('#setup').hidden=true;$('#live').hidden=false;status('Loading tracker…');
+  $('#setup').hidden=true;$('#live').hidden=false;$('#res').hidden=true;status('Loading tracker…');
   try{
     if(src==='camera'){
       stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}}});
       vid.srcObject=stream;
     }else{vid.srcObject=null;vid.src=URL.createObjectURL(src)}
     vid.muted=true;await vid.play();
+    if(my!==session)return;
     try{wake=await navigator.wakeLock?.request('screen')}catch{}
+    if(landmarker&&landmarker.__m!==$('#model').value){try{landmarker.close()}catch{}landmarker=null}
     if(!landmarker)landmarker=await loadTracker();
-    running=true;rows.length=0;frames.length=0;fpsE=0;lastT=0;det={state:'ready',tUp:0,tDown:0,tDone:0,cued:0};
-    if(src!=='camera'){fileMode=true;vid.onended=()=>{if(fileMode&&running)finishFile()};vid.pause();vid.currentTime=0;vid.playbackRate=.3;await vid.play();status('Analysing test video at slow speed…');loop();return}
-    fileMode=false;status('Ready. Address the ball.');loop();
-  }catch(e){stop();err(src==='camera'?'Could not open the camera ('+(e&&e.message||e)+'). Allow camera access for this site and try again.':'Could not start: '+(e&&e.message||e))}
+    if(my!==session)return; // stopped while loading
+    resetDetect();running=true;
+    if(src!=='camera'){fileMode=true;vid.onended=()=>{if(fileMode&&running)finishFile()};vid.pause();vid.currentTime=0;vid.playbackRate=.3;await vid.play();status('Analysing test video…');loop();return}
+    fileMode=false;status('Ready. Address the ball.','ready');loop();
+  }catch(e){if(my!==session)return;stop();err(src==='camera'?'Could not open the camera ('+(e&&e.message||e)+'). Allow camera access for this site and try again.':'Could not start: '+(e&&e.message||e))}
 }
 function stop(){
-  running=false;try{stream&&stream.getTracks().forEach(t=>t.stop())}catch{}stream=null;
-  try{vid.pause()}catch{}try{wake&&wake.release()}catch{}wake=null;
-  $('#live').hidden=true;$('#setup').hidden=false;
+  session++;running=false;fileMode=false;stopListening();try{speechSynthesis.cancel()}catch{}
+  try{stream&&stream.getTracks().forEach(t=>t.stop())}catch{}stream=null;
+  try{vid.pause();vid.onended=null;if(vid.src&&vid.src.startsWith('blob:')){URL.revokeObjectURL(vid.src);vid.removeAttribute('src');vid.load()}}catch{}
+  try{wake&&wake.release()}catch{}wake=null;
+  oc.clearRect(0,0,ov.width,ov.height);
+  $('#live').hidden=true;$('#setup').hidden=false;updateHome();
 }
 $('#start').onclick=()=>begin('camera');
 $('#file').onchange=e=>{const f=e.target.files[0];if(f)begin(f);e.target.value=''};
 $('#stopBtn').onclick=stop;
-function status(s){$('#status').textContent=s}
+document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&running&&stream)try{wake=await navigator.wakeLock?.request('screen')}catch{}});
+function status(s,kind){$('#status').textContent=s;$('#dot').className=kind||''}
+function updateHome(){$('#sessCount').textContent=`${swings.length} swing${swings.length===1?'':'s'}`}
 
 // ---------- frame loop
 function loop(){
@@ -359,28 +470,38 @@ function loop(){
   if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(go);else requestAnimationFrame(()=>go());
 }
 function step(meta){
-  if(vid.readyState<2||vid.currentTime===lastVT)return;
+  if(!running||vid.readyState<2||vid.currentTime===lastVT)return;
   lastVT=vid.currentTime;process(fileMode?(meta?meta.mediaTime:vid.currentTime):performance.now()/1000);
 }
-function process(t){
-  const res=landmarker.detectForVideo(vid,t*1000);
+let lastFrameT=-1;
+function releaseClip(clip){if(!clip)return;const live=new Set(frames);for(const f of clip){keep.delete(f);if(!live.has(f))try{f.b.close()}catch{}}}
+function pushFrame(t,src){
+  if(t-lastFrameT<1/31)return Promise.resolve(); // store at most ~30 fps for replay (memory)
+  lastFrameT=t;
+  const k=320/Math.max(VW,VH);
+  if(small.width!==Math.round(VW*k)||small.height!==Math.round(VH*k)){small.width=Math.round(VW*k);small.height=Math.round(VH*k)}
+  sc.drawImage(src,0,0,small.width,small.height);
+  return createImageBitmap(small).then(b=>{frames.push({t,b});while(frames.length&&t-frames[0].t>5){const f=frames.shift();if(!keep.has(f))f.b.close()}});
+}
+function addRow(t,lm){
   if(lastT){const f=1/Math.max(.001,t-lastT);fpsE=fpsE?fpsE*.9+f*.1:f}lastT=t;
-  const L=res.landmarks&&res.landmarks[0],lm=L?L.map(p=>[p.x,p.y,p.visibility??1]):null;
   rows.push({t,lm});while(rows.length&&t-rows[0].t>7)rows.shift();
-  const W=vid.videoWidth,H=vid.videoHeight,k=320/Math.max(W,H);
-  if(small.width!==Math.round(W*k)){small.width=Math.round(W*k);small.height=Math.round(H*k)}
-  sc.drawImage(vid,0,0,small.width,small.height);
-  createImageBitmap(small).then(b=>{frames.push({t,b});while(frames.length&&t-frames[0].t>5){const f=frames.shift();if(!keep.has(f))f.b.close()}});
-  drawOverlay(lm,W,H);
-  if(stream&&det.state==='ready'&&rows.length%15===0)status(fpsE<14?`Only ${Math.round(fpsE)} fps: set Tracker to Fast`:`Ready. Address the ball. ${Math.round(fpsE)} fps`);
+}
+function process(t){
+  if(t<=lastT)return; // timestamps must increase for the tracker
+  const res=landmarker.detectForVideo(vid,t*1000);
+  const L=res.landmarks&&res.landmarks[0],lm=L?L.map(p=>[p.x,p.y,p.visibility??1]):null;
+  VW=vid.videoWidth;VH=vid.videoHeight;
+  addRow(t,lm);pushFrame(t,vid);drawOverlay(lm);
+  if(stream&&det.state==='ready'&&rows.length%15===0)status(fpsE<14?`Only ${Math.round(fpsE)} fps: use Fast tracker in Settings`:lm?`Ready · ${Math.round(fpsE)} fps`:'Step into the picture',fpsE<14||!lm?'':'ready');
   detect(t);
 }
-function drawOverlay(lm,W,H){
+function drawOverlay(lm){
   const r=ov.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);
-  if(ov.width!==Math.round(r.width*dpr)){ov.width=Math.round(r.width*dpr);ov.height=Math.round(r.height*dpr)}
-  oc.clearRect(0,0,ov.width,ov.height);if(!lm)return;
-  const s=Math.min(ov.width/W,ov.height/H),ox=(ov.width-W*s)/2,oy=(ov.height-H*s)/2,P=i=>[ox+lm[i][0]*W*s,oy+lm[i][1]*H*s];
-  oc.strokeStyle=det.state==='ready'?'#3ccf8e':'#ff5533';oc.lineWidth=3*dpr;oc.lineCap='round';
+  if(ov.width!==Math.round(r.width*dpr)||ov.height!==Math.round(r.height*dpr)){ov.width=Math.round(r.width*dpr);ov.height=Math.round(r.height*dpr)}
+  oc.clearRect(0,0,ov.width,ov.height);if(!lm||!VW)return;
+  const s=Math.min(ov.width/VW,ov.height/VH),ox=(ov.width-VW*s)/2,oy=(ov.height-VH*s)/2,P=i=>[ox+lm[i][0]*VW*s,oy+lm[i][1]*VH*s];
+  oc.strokeStyle=det.state==='ready'||det.state==='cool'?'rgba(255,255,255,.85)':'#ff5533';oc.lineWidth=3*dpr;oc.lineCap='round';
   for(const [a,b] of BONES){const p=P(a),q=P(b);oc.beginPath();oc.moveTo(p[0],p[1]);oc.lineTo(q[0],q[1]);oc.stroke()}
 }
 
@@ -389,67 +510,69 @@ function detect(t){
   const R=rows.slice(-3).filter(r=>r.lm);if(R.length<2)return;
   const hy=R.reduce((s,r)=>s+(r.lm[15][1]+r.lm[16][1])/2,0)/R.length,ny=R.reduce((s,r)=>s+r.lm[0][1],0)/R.length,above=hy<ny;
   if(det.state==='ready'){
-    if(above){det.state='up';det.tUp=t;status('Swinging…');return}
+    if(above){det.state='up';det.tUp=t;status('Swinging…','swing');$('#res').hidden=true;return}
     trainerCue(t);
   }
-  else if(det.state==='up'){if(!above){det.state='down';det.tDown=t}else if(t-det.tUp>4){det.state='ready';status('Ready. Address the ball.')}}
+  else if(det.state==='up'){if(!above){det.state='down';det.tDown=t}else if(t-det.tUp>4){det.state='ready';status('Ready. Address the ball.','ready')}}
   else if(det.state==='down'&&t-det.tDown>=1.2){det.state='cool';det.tDone=t;analyse(t)}
-  else if(det.state==='cool'&&t-det.tDone>1.5&&!above){det.state='ready';det.cued=0;status('Ready. Address the ball.')}
+  else if(det.state==='cool'&&t-det.tDone>1.5&&!above){det.state='ready';det.cued=0;if(!fileMode)status('Ready for the next one','ready')}
 }
 function trainerCue(t){
   const B=num($('#trainer').value);if(!B||!actx||fileMode)return;
   if(det.cued&&t-det.cued<6)return;
-  // still at address for 1 s: hands below the hips and barely moving
-  const W=rows.filter(r=>r.lm&&t-r.t<=1);if(W.length<10)return;
-  const hx=W.map(r=>(r.lm[15][0]+r.lm[16][0])/2),hy=W.map(r=>(r.lm[15][1]+r.lm[16][1])/2),hip=W.at(-1).lm[23][1];
-  const span=Math.max(Math.max(...hx)-Math.min(...hx),Math.max(...hy)-Math.min(...hy)),bodyN=Math.abs(W.at(-1).lm[27][1]-W.at(-1).lm[0][1])||.5;
+  const W=rows.filter(r=>r.lm&&t-r.t<=1);if(W.length<10||W[0].t>t-.85)return;
+  const hx=W.map(r=>(r.lm[15][0]+r.lm[16][0])/2),hy=W.map(r=>(r.lm[15][1]+r.lm[16][1])/2),lmL=W.at(-1).lm,hip=(lmL[23][1]+lmL[24][1])/2;
+  const span=Math.max(Math.max(...hx)-Math.min(...hx),Math.max(...hy)-Math.min(...hy)),bodyN=Math.abs(lmL[27][1]-lmL[0][1])||.5;
   if(hy.at(-1)<hip||span>.02*bodyN)return;
   det.cued=t;const a=actx.currentTime+.4,Dn=B/3;
-  beep(a,660);beep(a+B,660);beep(a+B+Dn,1320);status('Go on the first beep');
+  beep(a,660);beep(a+B,660);beep(a+B+Dn,1320);status('Go on the first beep','swing');
 }
-
-function finishFile(){if(det.state==='down'){det.state='cool';analyse(rows.length?rows[rows.length-1].t:0)}running=false;status(`Video finished (${swings.length} swings in session). Tap Stop to go back.`)}
+function finishFile(){if(det.state==='down'){det.state='cool';analyse(rows.length?rows[rows.length-1].t:0)}running=false;status(`Video done: ${swings.length} swing${swings.length===1?'':'s'} in session. Tap Stop.`)}
 
 // ---------- analyse one swing
 function analyse(t){
   const win=rows.filter(r=>r.t>=det.tUp-3.2&&r.t<=t);
   const span=win.length?win[win.length-1].t-win[0].t:0;
-  if(span>0&&win.length/span<12){status(`Tracking too slow (${Math.round(win.length/span)} fps) to measure that swing. Set Tracker to Fast.`);return}
-  const A=metrics(win,vid.videoWidth,vid.videoHeight,num($('#height').value)||175,$('#hand').value),m=A&&A.m;
-  if(!m||m.backswing_s<.25||m.backswing_s>2.2||m.downswing_s<.12||m.downswing_s>.7){status('Missed that one. Is your whole body in the frame?');return}
-  const J=judge(m),n=swings.length+1,id=Date.now();
-  const tm=i=>A.R[i].t,near=tt=>frames.reduce((a,f)=>Math.abs(f.t-tt)<Math.abs(a.t-tt)?f:a,frames[0]);
-  if(last&&last.clip)for(const f of last.clip)keep.delete(f);
-  const clip=frames.filter(f=>f.t>=tm(A.ix.take)-.3&&f.t<=tm(A.ix.fin));clip.forEach(f=>keep.add(f));
-  const B=num($('#trainer').value),trained=B&&det.cued&&tm(A.ix.take)-det.cued<3;
-  const rec={id,n,date:today(),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),club:$('#club').value,score:J.score,tempo_pro_percentile:J.pp,
-    trainer_target_s:trained?B:null,...m,labels:{}};
-  last={id,n,A,m,J,clip,seq:poseSeq(A),keys:['take','top','imp','fin'].map(k=>near(tm(A.ix[k])))};
-  swings.push(rec);history.push(rec);saveAll();
-  $('#count').textContent=swings.length;$('#replayBtn').disabled=false;$('#labelBtn').disabled=false;
-  showResult(rec,J,trained?B:null);status(`Swing ${n} measured`);
+  if(span>0&&win.length/span<12){status(`Tracking too slow (${Math.round(win.length/span)} fps). Use Fast tracker in Settings.`);return}
+  const A=metrics(win,VW,VH,num($('#height').value)||175,$('#hand').value),m=A&&A.m;
+  if(!m||m.backswing_s<.25||m.backswing_s>2.2||m.downswing_s<.12||m.downswing_s>.7){status('Missed that one. Is your whole body in the picture?');return}
+  const club=$('#club').value,J=judge(m,club),n=swings.length+1,id=Date.now()*1000+Math.floor(Math.random()*1000);
+  const tm=i=>A.R[i].t;
+  if(last)releaseClip(last.clip);
+  const clip=frames.filter(f=>f.t>=tm(A.ix.take)-.3&&f.t<=tm(A.ix.fin)+.05);clip.forEach(f=>keep.add(f));
+  const near=tt=>clip.reduce((a,f)=>Math.abs(f.t-tt)<Math.abs(a.t-tt)?f:a,clip[0]);
+  const B=num($('#trainer').value),trained=!fileMode&&B&&det.cued&&tm(A.ix.take)-det.cued<3?B:null;
+  const rec={id,n,date:today(),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),club,score:J.score,tempo_pro_percentile:J.pp,
+    trainer_target_s:trained,...m,labels:{}};
+  last={id,n,A,m,J,clip,seq:poseSeq(A),keys:clip.length?['take','top','imp','fin'].map(k=>near(tm(A.ix[k]))):[]};
+  swings.push(rec);history.push({...rec,labels:{}});saveAll();
+  $('#count').textContent=swings.length;$('#replayBtn').disabled=!clip.length;$('#labelBtn').disabled=false;
+  showResult(rec,J,trained);if(!fileMode)status(`Swing ${n} measured`,'ready');
 }
-function saveAll(){store.set('session',swings);if(history.length>5000)history=history.slice(-5000);store.set('history',history)}
+function saveAll(){store.set('session',swings);if(history.length>5000)history=history.slice(-5000);store.set('history',history);updateHome()}
 function showResult(m,J,target){
-  $('#res').hidden=false;$('#res').style.opacity=1;
-  $('#rScore').textContent=J.score;$('#rLabel').textContent=`swing ${m.n} · ${m.club} · ${m.view}`;$('#cue').textContent=J.cue;
-  const B=J.B,fo=m.view==='face-on';
-  const T=[['Tempo · tour '+B.pct[10],m.tempo_ratio+':1',m.tempo_ratio>=B.pct[2]&&m.tempo_ratio<=B.pct[18]?'':(m.tempo_ratio>=B.pct[0]&&m.tempo_ratio<=B.pct[20]?'mid':'bad')],
-    ['Backswing · tour '+B.back,m.backswing_s.toFixed(2)+' s',grade(Math.max(0,B.back-.12-m.backswing_s),.05,.15)]];
-  if(fo)T.push(['Sway',m.sway_cm+' cm',grade(m.sway_cm,5,9)],['Shift to lead',m.shift_cm+' cm',grade(Math.max(0,3-m.shift_cm),0,4)],['Head to target',m.head_toward_target_cm+' cm',grade(m.head_toward_target_cm,4,8)]);
-  else T.push(['Path',m.downswing_outside_backswing_cm==null?'–':(m.downswing_outside_backswing_cm>0?'+':'')+m.downswing_outside_backswing_cm+' cm',m.downswing_outside_backswing_cm==null?'info':grade(m.downswing_outside_backswing_cm,3,6)],
-    ['Head',Math.round(J.head)+' cm',grade(J.head,6,10)],['Hands',(m.hands_higher_at_impact_cm>0?'+':'')+m.hands_higher_at_impact_cm+' cm',grade(m.hands_higher_at_impact_cm,8,13)]);
-  T.push(['Posture',m.posture_address_deg+'°→'+m.posture_impact_deg+'°',grade(J.post,5,9)]);
-  $('#rTiles').innerHTML=T.slice(0,6).map(([l,v,g])=>`<div class="t ${g}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
-  const pt=J.pp<=50?`Tempo quicker than ${100-J.pp}% of ${B.n} tour swings`:`Tempo slower than ${J.pp}% of ${B.n} tour swings`;
-  const tr=target?` Trainer: backswing ${m.backswing_s.toFixed(2)} s vs ${target.toFixed(2)} target.`:'';
-  $('#rCmp').textContent=pt+'.'+tr+(ref?` Reference: score ${ref.score}, tempo ${ref.tempo_ratio}:1.`:'');
-  let talk=`${J.score}. Tempo ${m.tempo_ratio} to 1. `;
+  $('#res').hidden=false;$('#res').classList.remove('mini');
+  $('#rScore').textContent=J.score;$('#rLabel').textContent=`Swing ${m.n} · ${clubName(m.club)} · ${m.view==='face-on'?'face-on':'behind'}`;$('#cue').textContent=J.cue;
+  const B=J.B,fo=m.view==='face-on',sg=v=>(v>0?'+':'')+v;
+  const T=[['Tempo',tf(m.tempo_ratio)+':1','tour '+B.pct[10],m.tempo_ratio>=B.pct[2]&&m.tempo_ratio<=B.pct[18]?'':(m.tempo_ratio>=B.pct[0]&&m.tempo_ratio<=B.pct[20]?'mid':'bad')],
+    ['Backswing',m.backswing_s.toFixed(2)+'s','tour '+B.back,grade(Math.max(0,B.back-.12-m.backswing_s),.05,.15)]];
+  if(fo)T.push(['Sway',m.sway_cm+'cm','',grade(m.sway_cm,5,9)],['Weight shift',m.shift_cm+'cm','',grade(Math.max(0,3-m.shift_cm),0,4)],['Head to target',m.head_toward_target_cm+'cm','',grade(m.head_toward_target_cm,4,8)]);
+  else T.push(['Path',m.downswing_outside_backswing_cm==null?'–':sg(m.downswing_outside_backswing_cm)+'cm','',m.downswing_outside_backswing_cm==null?'info':grade(m.downswing_outside_backswing_cm,3,6)],
+    ['Head move',Math.round(J.head)+'cm','',grade(J.head,6,10)],['Hands high',sg(m.hands_higher_at_impact_cm)+'cm','',grade(m.hands_higher_at_impact_cm,8,13)]);
+  T.push(['Posture',m.posture_address_deg+'→'+m.posture_impact_deg+'°','',grade(J.post,5,9)]);
+  const mark={'':'✓',mid:'!',bad:'✕',info:''};
+  $('#rTiles').innerHTML=T.slice(0,6).map(([l,v,x,g])=>`<div class="t ${g}"><span>${mark[g]} ${esc(l)}</span><b>${esc(v)}</b>${x?`<i>${esc(x)}</i>`:''}</div>`).join('');
+  const pt=J.pp<=0?`Tempo quicker than all ${B.n} tour swings.`:J.pp>=100?`Tempo slower than all ${B.n} tour swings.`:J.pp<=50?`Tempo quicker than ${100-J.pp}% of ${B.n} tour swings.`:`Tempo slower than ${J.pp}% of ${B.n} tour swings.`;
+  const tr=target?` Beeps: backswing ${m.backswing_s.toFixed(2)} s vs ${target.toFixed(2)}.`:'';
+  $('#rCmp').textContent=pt+tr+(ref?` Your reference: ${ref.score}, ${tf(ref.tempo_ratio)}:1.`:'');
+  let talk=`${J.score}. Tempo ${tf(m.tempo_ratio)} to 1. `;
   if(target){const d=m.backswing_s-target;talk+=Math.abs(d)<.08?'On the beat. ':d<0?`Backswing ${Math.round(-d*100)/100} seconds early. `:`Backswing ${Math.round(d*100)/100} seconds late. `}
   if(!fo&&m.downswing_outside_backswing_cm!=null)talk+=m.downswing_outside_backswing_cm>3?`Over the top ${Math.round(m.downswing_outside_backswing_cm)} centimetres. `:'Path good. ';
-  say(talk+J.cue,listen);
-  clearTimeout(showResult.t);showResult.t=setTimeout(()=>{$('#res').style.opacity=.35},9000);
+  const id=m.id;say(talk+J.cue,()=>listen(id));
+  dimLater();
 }
+function dimLater(){clearTimeout(dimLater.t);dimLater.t=setTimeout(()=>{$('#res').classList.add('mini')},10000)}
+$('#res').onclick=()=>{$('#res').classList.toggle('mini');dimLater()};
 
 // ---------- reference pose sequence (phase-aligned) for the ghost overlay
 function poseSeq(A){
@@ -462,116 +585,148 @@ function phaseIndex(A,t){const ts=A.R.map(r=>r.t),{take,top,imp,fin}=A.ix,f=(a,b
   return t<=ts[top]?f(take,top,0,16):t<=ts[imp]?f(top,imp,16,8):f(imp,fin,24,8)}
 
 // ---------- replay, ghost, clip export
-let playing=false;
-$('#replayBtn').onclick=()=>{if(!last)return;$('#replay').hidden=false;$('#rpMsg').textContent='';drawReplay(last.clip.length-1);drawStrip();play()};
-$('#rpClose').onclick=()=>{playing=false;$('#replay').hidden=true};
+let playing=0;
+const canGhost=()=>!!(ref&&ref.seq&&last&&ref.view===last.m.view&&ref.id!==last.id);
+function ghostUI(){
+  const ok=canGhost();$('#ghost').disabled=!ok;$('#ghostKey').hidden=!ok||!$('#ghost').checked;
+  $('#ghostNote').textContent=!ref?'Set a swing you like as reference first':ref.id===last.id?'This swing is your reference':ref.view!==last.m.view?'Your reference was filmed from the other side':'Time-matched to this swing';
+  $('#rpRef').textContent=ref&&ref.id===last.id?'This is your reference':'Set as reference';
+}
+$('#replayBtn').onclick=()=>{if(!last||!last.clip.length)return;$('#replay').hidden=false;$('#rpMsg').textContent='';ghostUI();drawReplay(last.clip.length-1);drawStrip();play()};
+$('#rpClose').onclick=()=>{playing++;$('#replay').hidden=true};
 $('#rpPlay').onclick=()=>play();
-$('#ghost').onchange=()=>last&&drawReplay(last.clip.length-1);
-$('#rpRef').onclick=()=>{if(!last)return;ref={...last.m,score:last.J.score,n:last.n,date:today(),seq:last.seq};store.set('ref',ref);$('#rpRef').textContent='Saved as reference'};
+$('#ghost').onchange=()=>{ghostUI();last&&drawReplay(last.clip.length-1)};
+$('#rpRef').onclick=()=>{if(!last)return;ref={...last.m,id:last.id,score:last.J.score,n:last.n,date:today(),seq:last.seq};store.set('ref',ref);ghostUI()};
 function drawReplay(i){
   const c=$('#rp'),f=last.clip[i];if(!f)return;const b=f.b;
-  if(c.width!==b.width*2){c.width=b.width*2;c.height=b.height*2}
-  const g=c.getContext('2d'),A=last.A,k=c.width/A.W;g.drawImage(b,0,0,c.width,c.height);
+  if(c.width!==b.width*2||c.height!==b.height*2){c.width=b.width*2;c.height=b.height*2}
+  const g=c.getContext('2d'),A=last.A,k=c.width/A.W;g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);
   const seg=(a,z,col)=>{g.strokeStyle=col;g.lineWidth=4;g.lineCap='round';g.beginPath();let s=false;
     for(let j=a;j<=z;j++){if(A.R[j].t>f.t)break;const p=A.hands[j];s?g.lineTo(p[0]*k,p[1]*k):(g.moveTo(p[0]*k,p[1]*k),s=true)}g.stroke()};
-  seg(A.ix.take,A.ix.top,'#2aa8ff');seg(A.ix.top,A.ix.imp,'#ff3b30');
-  if($('#ghost').checked&&ref&&ref.seq&&ref.view===last.m.view){
-    const p=phaseIndex(A,f.t),i0=Math.floor(p),i1=Math.min(ref.seq.length-1,i0+1),u=p-i0,c0=A.hip[A.ix.take];
+  seg(A.ix.take,A.ix.top,'#4cc2ff');seg(A.ix.top,A.ix.imp,'#ff5533');
+  if($('#ghost').checked&&canGhost()){
+    const p=phaseIndex(A,f.t),i0=Math.min(ref.seq.length-1,Math.floor(p)),i1=Math.min(ref.seq.length-1,i0+1),u=p-Math.floor(p),c0=A.hip[A.ix.take];
     const P=JOINTS.map((_,j)=>{const a=ref.seq[i0][j],z=ref.seq[i1][j];return[(c0[0]+(a[0]+(z[0]-a[0])*u)*A.body)*k,(c0[1]+(a[1]+(z[1]-a[1])*u)*A.body)*k]});
-    const at=J=>P[JOINTS.indexOf(J)];g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=5;
+    const at=J=>P[JOINTS.indexOf(J)];g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=5;g.lineCap='round';
     for(const [a,b2] of BONES){const p1=at(a),p2=at(b2);g.beginPath();g.moveTo(p1[0],p1[1]);g.lineTo(p2[0],p2[1]);g.stroke()}
   }
 }
-function play(onDone,fps=8){if(!last||!last.clip.length)return;playing=true;let i=0;const tick=()=>{if(!playing||$('#replay').hidden)return;drawReplay(i);i++;if(i<last.clip.length)setTimeout(tick,1000/fps);else{playing=false;onDone&&onDone()}};tick()}
+function play(onDone,fps=8){if(!last||!last.clip.length)return;const my=++playing;let i=0;
+  const tick=()=>{if(my!==playing||$('#replay').hidden){onDone&&onDone();return}drawReplay(i);i++;if(i<last.clip.length)setTimeout(tick,1000/fps);else onDone&&onDone()};tick()}
 function drawStrip(){
   const names=['Address','Top','Impact','Finish'];
-  $('#rpStrip').replaceChildren(...last.keys.map((f,j)=>{const c=document.createElement('canvas');c.width=f.b.width;c.height=f.b.height;const g=c.getContext('2d');g.drawImage(f.b,0,0);
+  $('#rpStrip').replaceChildren(...last.keys.map((f,j)=>{const c=document.createElement('canvas');c.width=f.b.width;c.height=f.b.height;const g=c.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.drawImage(f.b,0,0);
     g.font=`600 ${Math.round(c.width/8)}px Inter,sans-serif`;g.lineWidth=4;g.strokeStyle='#000';g.strokeText(names[j],6,c.width/7);g.fillStyle='#fff';g.fillText(names[j],6,c.width/7);return c}));
 }
+let recording=false;
 $('#rpSave').onclick=()=>{
-  const c=$('#rp');if(!last||!c.captureStream||!window.MediaRecorder){$('#rpMsg').textContent='This browser cannot record clips.';return}
+  const c=$('#rp');if(recording||!last)return;
+  if(!c.captureStream||!window.MediaRecorder){$('#rpMsg').textContent='This browser cannot record clips.';return}
   const type=['video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));if(!type){$('#rpMsg').textContent='This browser cannot record clips.';return}
-  const rec=new MediaRecorder(c.captureStream(30),{mimeType:type}),parts=[];
-  rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
-  rec.onstop=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download=`swing-${today()}-${last.n}.${type.includes('mp4')?'mp4':'webm'}`;a.click();$('#rpMsg').textContent='Clip saved.'};
-  $('#rpMsg').textContent='Recording slow-motion clip…';rec.start();play(()=>setTimeout(()=>rec.stop(),300),10);
+  const r=new MediaRecorder(c.captureStream(30),{mimeType:type}),parts=[],n=last.n;recording=true;$('#rpSave').disabled=true;
+  r.ondataavailable=e=>e.data.size&&parts.push(e.data);
+  r.onstop=()=>{recording=false;$('#rpSave').disabled=false;if(!parts.length){$('#rpMsg').textContent='Recording failed.';return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(parts,{type}));a.download=`swing-${today()}-${n}.${type.includes('mp4')?'mp4':'webm'}`;a.click();$('#rpMsg').textContent='Clip saved.'};
+  $('#rpMsg').textContent='Recording slow-motion clip…';r.start();play(()=>setTimeout(()=>{try{r.stop()}catch{}},300),10);
 };
 
 // ---------- labels (tap or voice)
-let lIdx=-1;
+let lId=null;
 const ZONES=[['high','toe'],['high','centre'],['high','heel'],['mid','toe'],['mid','centre'],['mid','heel'],['low','toe'],['low','centre'],['low','heel']];
+const findSwing=id=>swings.find(x=>x.id===id)||history.find(x=>x.id===id);
 function applyLabels(id,L,toggle){
-  for(const arr of [swings,history]){const s=arr.find(x=>x.id===id);if(!s)continue;s.labels=s.labels||{};
-    for(const [k,v] of Object.entries(L)){if(toggle&&s.labels[k]===v)delete s.labels[k];else s.labels[k]=v}}
-  saveAll();
+  const s0=findSwing(id);if(!s0)return;const next={...(s0.labels||{})};
+  for(const [k,v] of Object.entries(L)){if(toggle&&next[k]===v)delete next[k];else next[k]=v}
+  for(const arr of [swings,history]){const s=arr.find(x=>x.id===id);if(s)s.labels={...next}}
+  saveAll();if(!$('#label').hidden&&lId===id)openLabel(id);
 }
-function openLabel(i){
-  lIdx=i;const s=swings[i];if(!s)return;const L=s.labels||{};
+function openLabel(id){
+  const s=findSwing(id);if(!s)return;lId=id;const L=s.labels||{};
   $('#lTitle').textContent=`Label swing ${s.n}`;$('#label').hidden=false;
   for(const g of document.querySelectorAll('#label .chips'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',L[g.dataset.k]===b.dataset.v);
   const order=$('#hand').value==='RH'?[0,1,2]:[2,1,0];
-  $('#lFace').innerHTML=[0,1,2].map(r=>order.map(c=>{const z=ZONES[r*3+c],id=z.join('-');return `<button data-z="${id}" aria-pressed="${L.impact===id}">${z[0]} ${z[1]}</button>`}).join('')).join('');
-  $('#lFaceNote').textContent=L.impact?`Impact: ${L.impact.replace('-',' ')}`:'Tap where the mark is. Tap again to clear.';
+  $('#lFace').innerHTML=[0,1,2].map(r=>order.map(c=>{const z=ZONES[r*3+c],zid=z.join('-');return `<button data-z="${zid}" aria-pressed="${L.impact===zid}">${z[0]} ${z[1]}</button>`}).join('')).join('');
+  $('#lFaceNote').textContent=L.impact?`Impact: ${L.impact.replace('-',' ')}`:'Tap where the mark is. Toe is the end away from you.';
 }
-$('#label').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='lClose')return;const s=swings[lIdx];if(!s)return;
-  if(b.dataset.z)applyLabels(s.id,{impact:b.dataset.z},true);else{const g=b.closest('.chips');if(g)applyLabels(s.id,{[g.dataset.k]:b.dataset.v},true)}openLabel(lIdx)});
+$('#label').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='lClose'||lId==null)return;
+  if(b.dataset.z)applyLabels(lId,{impact:b.dataset.z},true);else{const g=b.closest('.chips');if(g)applyLabels(lId,{[g.dataset.k]:b.dataset.v},true)}});
 $('#lClose').onclick=()=>{$('#label').hidden=true;if(!$('#session').hidden)openSession()};
-$('#labelBtn').onclick=()=>openLabel(swings.length-1);
+$('#labelBtn').onclick=()=>last&&openLabel(last.id);
 
 // ---------- session
 function openSession(){
   $('#session').hidden=false;const S=swings;
   const avg=k=>{const v=S.map(s=>s[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:'–'};
-  $('#sAvg').innerHTML=[['Swings',S.length],['Avg score',avg('score')],['Avg tempo',avg('tempo_ratio')+(S.length?':1':'')]].map(([l,v])=>`<div class="t"><span>${l}</span><b>${esc(v)}</b></div>`).join('');
-  $('#sRows').innerHTML=S.slice().reverse().map(s=>`<tr><td>${s.n}</td><td>${esc(s.time)}</td><td>${s.score}</td><td>${s.tempo_ratio}</td><td>${esc(s.view==='face-on'?(s.sway_cm+' sway'):(s.downswing_outside_backswing_cm??'–'))}</td><td>${Math.round(Math.hypot(s.head_side_cm,s.head_up_cm))}</td><td>${esc(Object.values(s.labels||{}).join(' ')||'tap to label')}</td></tr>`).join('')||'<tr><td colspan="7">No swings yet</td></tr>';
-  [...$('#sRows').rows].forEach((tr,j)=>{if(S.length)tr.onclick=()=>openLabel(S.length-1-j)});
-  $('#sRef').textContent=ref?`Reference: swing ${ref.n} (${ref.date||''}), score ${ref.score}, tempo ${ref.tempo_ratio}:1.`:'No reference swing yet: open Replay on a swing you like.';
+  $('#sAvg').innerHTML=[['Swings',S.length],['Avg score',avg('score')],['Avg tempo',S.length?tf(avg('tempo_ratio'))+':1':'–']].map(([l,v])=>`<div class="t"><span>${l}</span><b>${esc(v)}</b></div>`).join('');
+  $('#sRows').innerHTML=S.slice().reverse().map(s=>`<tr data-id="${s.id}"><td>${s.n}</td><td>${esc(clubName(s.club))}</td><td>${s.score}</td><td>${tf(s.tempo_ratio)}</td><td>${esc(s.view==='face-on'?(s.sway_cm+' sway'):(s.downswing_outside_backswing_cm??'–'))}</td><td class="lab">${esc(Object.values(s.labels||{}).join(', ')||'+ label')}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:left;color:var(--mute)">No swings yet. Tap Start and hit some balls.</td></tr>';
+  $('#sRef').textContent=ref?`Reference swing: ${ref.date||''}, score ${ref.score}, tempo ${tf(ref.tempo_ratio)}:1.`:'No reference swing yet. Open Replay on a swing you like and tap Set as reference.';
 }
+$('#sRows').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr)openLabel(+tr.dataset.id)});
 $('#sessBtn').onclick=openSession;$('#openSession').onclick=openSession;$('#sClose').onclick=()=>{$('#session').hidden=true};
-$('#sNew').onclick=()=>{swings=[];store.set('session',swings);$('#count').textContent=0;openSession()};
+let newArm=0;
+$('#sNew').onclick=()=>{if(!swings.length)return;if(Date.now()-newArm>3000){newArm=Date.now();$('#sNew').textContent='Tap again to clear';setTimeout(()=>{$('#sNew').textContent='New session'},3000);return}
+  newArm=0;$('#sNew').textContent='New session';swings=[];store.set('session',swings);$('#count').textContent=0;
+  if(last)releaseClip(last.clip);last=null;$('#replayBtn').disabled=true;$('#labelBtn').disabled=true;$('#res').hidden=true;updateHome();openSession()};
 function dl(text,type,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 const flatten=list=>list.map(s=>{const {labels,...r}=s;for(const k of ['rating','contact','start','curve','impact'])r['label_'+k]=(labels||{})[k]??'';return r});
 $('#sCsv').onclick=()=>{const F=flatten(history);if(!F.length)return;const keys=[...new Set(F.flatMap(Object.keys))];
   dl([keys.join(',')].concat(F.map(s=>keys.map(k=>JSON.stringify(s[k]??'')).join(','))).join('\n'),'text/csv',`strike-live-all-${today()}.csv`)};
 $('#sJson').onclick=()=>{if(!history.length)return;dl(JSON.stringify({schema:'strike-live/2',exported:new Date().toISOString(),settings:{hand:$('#hand').value,height_cm:num($('#height').value)},swings:history},null,1),'application/json',`strike-live-training-${today()}.json`)};
-$('#count').textContent=swings.length;
+$('#count').textContent=swings.length;updateHome();
 
-// ---------- progress over weeks (one chart per measure, single series, shared days)
-$('#pClub').innerHTML+=[...$('#club').options].map(o=>`<option>${esc(o.value)}</option>`).join('');
+// ---------- progress over weeks (one chart per measure, single series)
+let pClub='';
 function openProgress(){
   $('#progress').hidden=false;
-  const club=$('#pClub').value,H=history.filter(s=>!club||s.club===club),by={};
+  const used=[...new Set(history.map(s=>s.club))];if(pClub&&!used.includes(pClub))pClub='';
+  $('#pClub').innerHTML=[['','All clubs'],...[...$('#club').options].map(o=>o.value).filter(v=>used.includes(v)).map(v=>[v,clubName(v)])].map(([v,l])=>`<button data-v="${esc(v)}" aria-pressed="${v===pClub}">${esc(l)}</button>`).join('');
+  const H=history.filter(s=>!pClub||s.club===pClub),by={};
   for(const s of H)(by[s.date]=by[s.date]||[]).push(s);
   const days=Object.keys(by).sort(),mean=(a,f)=>{const v=a.map(f).filter(x=>x!=null&&isFinite(x));return v.length?Math.round(v.reduce((p,q)=>p+q,0)/v.length*10)/10:null};
-  const D=days.map(d=>({d,n:by[d].length,score:mean(by[d],s=>s.score),tempo:mean(by[d],s=>s.tempo_ratio),path:mean(by[d],s=>s.downswing_outside_backswing_cm),head:mean(by[d],s=>Math.hypot(s.head_side_cm,s.head_up_cm))}));
-  const B=BENCH[$('#sex').value+'_'+(CLUBMAP[club]||'all')];
-  const C=[['score','Swing score','Higher is better',null],['tempo','Tempo ratio','Shaded band: middle 80% of tour swings',[B.pct[2],B.pct[18]]],['path','Over the top (cm)','Down-the-line swings. Under 3 cm is on plane',[-3,3]],['head','Head movement to impact (cm)','Under 6 cm is steady',[0,6]]];
-  $('#pCharts').innerHTML=D.length?C.map(([k,t,s])=>`<div class="chart"><h3>${t}</h3><p>${s}</p><svg data-k="${k}" role="img" aria-label="${t} by day"></svg></div>`).join(''):'<p class="fine">No swings yet. Your trends appear here after your first session.</p>';
-  for(const [k,,,band] of C){const svg=$(`#pCharts svg[data-k="${k}"]`);if(svg)drawLine(svg,D.filter(r=>r[k]!=null).map(r=>({x:r.d,y:r[k],n:r.n})),band,k)}
-  $('#pRows').innerHTML=D.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${r.n}</td><td>${r.score??'–'}</td><td>${r.tempo??'–'}</td><td>${r.path??'–'}</td><td>${r.head??'–'}</td></tr>`).join('')||'<tr><td colspan="6">No swings yet</td></tr>';
+  const Dd=days.map(d=>({d,n:by[d].length,score:mean(by[d],s=>s.score),tempo:mean(by[d],s=>s.tempo_ratio),path:mean(by[d],s=>s.downswing_outside_backswing_cm),head:mean(by[d],s=>s.view==='face-on'?null:Math.hypot(s.head_side_cm,s.head_up_cm))}));
+  const B=benchFor(pClub);
+  const C=[['score','Swing score','Higher is better',null],['tempo','Tempo ratio','Shaded: middle 80% of tour swings',[B.pct[2],B.pct[18]]],['path','Over the top (cm)','Behind-view swings. Shaded: on plane (under 3 cm)',[-3,3]],['head','Head movement to impact (cm)','Shaded: steady (under 6 cm)',[0,6]]];
+  $('#pCharts').innerHTML=Dd.length?C.map(([k,t,s])=>`<div class="chart"><h3>${t}</h3><p>${s}</p><svg data-k="${k}" role="img" aria-label="${t} by day"></svg></div>`).join(''):'<p class="fine" style="margin-top:16px">No swings yet. Your trends appear here after your first session.</p>';
+  for(const [k,,,band] of C){const svg=$(`#pCharts svg[data-k="${k}"]`);if(svg)drawLine(svg,Dd.filter(r=>r[k]!=null).map(r=>({x:r.d,y:r[k],n:r.n})),band)}
+  $('#pRows').innerHTML=Dd.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${r.n}</td><td>${r.score??'–'}</td><td>${r.tempo==null?'–':tf(r.tempo)}</td><td>${r.path??'–'}</td><td>${r.head??'–'}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:left;color:var(--mute)">No swings yet</td></tr>';
 }
-function drawLine(svg,P,band,k){
+$('#pClub').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pClub=b.dataset.v;openProgress()}});
+function drawLine(svg,P,band){
   const w=svg.clientWidth||320,h=150,l=34,r=10,t=8,b=22;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
-  if(!P.length){svg.innerHTML=`<text x="${l}" y="70" fill="#a6bbb0" font-size="13">No data yet</text>`;return}
+  if(!P.length){svg.innerHTML=`<text x="${l}" y="70" fill="#9d9da8" font-size="13">No data yet</text>`;return}
   let lo=Math.min(...P.map(p=>p.y),band?band[0]:Infinity),hi=Math.max(...P.map(p=>p.y),band?band[1]:-Infinity);if(hi-lo<1){hi+=.5;lo-=.5}const pad=(hi-lo)*.1;lo-=pad;hi+=pad;
   const ms=P.map(p=>Date.parse(p.x+'T12:00:00')),m0=ms[0],m1=ms[ms.length-1],X=i=>P.length<2||m1===m0?(l+w-r)/2:l+(w-l-r)*(ms[i]-m0)/(m1-m0),Y=v=>t+(h-t-b)*(1-(v-lo)/(hi-lo));
-  const ticks=[lo+pad,(lo+hi)/2,hi-pad].map(v=>Math.round(v*10)/10);
-  let s=ticks.map(v=>`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#21402f" stroke-width="1"/><text x="${l-6}" y="${Y(v)+4}" fill="#a6bbb0" font-size="11" text-anchor="end">${v}</text>`).join('');
-  if(band)s+=`<rect x="${l}" width="${w-l-r}" y="${Y(band[1])}" height="${Math.max(0,Y(band[0])-Y(band[1]))}" fill="#3ccf8e" opacity=".12"/>`;
-  s+=`<polyline fill="none" stroke="#ff5533" stroke-width="2" stroke-linejoin="round" points="${P.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>`;
-  s+=P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4.5" fill="#ff5533" stroke="#10231a" stroke-width="2"/><circle data-i="${i}" cx="${X(i)}" cy="${Y(p.y)}" r="16" fill="transparent"/>`).join('');
-  const lab=i=>{const [y,m,d]=P[i].x.split('-');return `${+d}/${+m}`};
-  s+=`<text x="${X(0)}" y="${h-4}" fill="#a6bbb0" font-size="11" text-anchor="${P.length<2?'middle':'start'}">${lab(0)}</text>`;
-  if(P.length>1)s+=`<text x="${X(P.length-1)}" y="${h-4}" fill="#a6bbb0" font-size="11" text-anchor="end">${lab(P.length-1)}</text>`;
+  const ticks=[...new Set([lo+pad,(lo+hi)/2,hi-pad].map(v=>Math.round(v*10)/10))];
+  let s=ticks.map(v=>`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e2e36" stroke-width="1"/><text x="${l-6}" y="${Y(v)+4}" fill="#9d9da8" font-size="11" text-anchor="end">${v}</text>`).join('');
+  if(band)s+=`<rect x="${l}" width="${w-l-r}" y="${Y(band[1])}" height="${Math.max(0,Y(band[0])-Y(band[1]))}" fill="#ffffff" opacity=".08"/>`;
+  if(P.length>1)s+=`<polyline fill="none" stroke="#ff5533" stroke-width="2" stroke-linejoin="round" points="${P.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>`;
+  s+=P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4.5" fill="#ff5533" stroke="#18181c" stroke-width="2"/><circle data-i="${i}" cx="${X(i)}" cy="${Y(p.y)}" r="16" fill="transparent"/>`).join('');
+  const lab=i=>{const [,mo,d]=P[i].x.split('-');return `${+d}/${+mo}`};
+  s+=`<text x="${X(0)}" y="${h-4}" fill="#9d9da8" font-size="11" text-anchor="${P.length<2?'middle':'start'}">${lab(0)}</text>`;
+  if(P.length>1)s+=`<text x="${X(P.length-1)}" y="${h-4}" fill="#9d9da8" font-size="11" text-anchor="end">${lab(P.length-1)}</text>`;
   svg.innerHTML=s;
   svg.onpointermove=svg.onclick=e=>{const c=e.target.closest('circle[data-i]'),tip=$('#tip');if(!c){tip.hidden=true;return}const p=P[+c.dataset.i];
-    tip.textContent=`${p.x}: ${p.y} (${p.n} swing${p.n>1?'s':''})`;tip.hidden=false;tip.style.left=Math.min(innerWidth-180,e.clientX+12)+'px';tip.style.top=(e.clientY-36)+'px'};
+    tip.textContent=`${p.x}: ${p.y} (${p.n} swing${p.n>1?'s':''})`;tip.hidden=false;tip.style.left=Math.max(4,Math.min(innerWidth-190,e.clientX+12))+'px';tip.style.top=(e.clientY-36)+'px'};
   svg.onpointerleave=()=>{$('#tip').hidden=true};
 }
-$('#openProgress').onclick=openProgress;$('#pClose').onclick=()=>{$('#progress').hidden=true;$('#tip').hidden=true};$('#pClub').onchange=openProgress;
+$('#openProgress').onclick=openProgress;$('#pClose').onclick=()=>{$('#progress').hidden=true;$('#tip').hidden=true};
 
-// test hooks
-window.__strike={get fps(){return fpsE},get delegate(){return landmarker&&landmarker.__d},get swings(){return swings},get last(){return last&&{m:last.m,J:last.J,clip:last.clip.length,seq:last.seq.length}},parseLabels};
+// ---------- test hook: feed recorded landmarks through the live pipeline (no camera)
+async function simulate(P){
+  const my=++session;VW=P.w;VH=P.h;fileMode=true;running=true;resetDetect();
+  $('#setup').hidden=true;$('#live').hidden=false;$('#res').hidden=true;status('Simulating…');
+  const cv=document.createElement('canvas');cv.width=VW/4;cv.height=VH/4;const g=cv.getContext('2d');
+  const off=(simulate.off=(simulate.off||0)+100)-P.rows[0].t;
+  for(const r0 of P.rows){if(my!==session||!running)return;const r={t:r0.t+off,lm:r0.lm};
+    g.fillStyle='#333';g.fillRect(0,0,cv.width,cv.height);
+    if(r.lm){g.strokeStyle='#ddd';g.lineWidth=3;for(const [a,b] of BONES){g.beginPath();g.moveTo(r.lm[a][0]*cv.width,r.lm[a][1]*cv.height);g.lineTo(r.lm[b][0]*cv.width,r.lm[b][1]*cv.height);g.stroke()}}
+    addRow(r.t,r.lm);await pushFrame(r.t,cv);drawOverlay(r.lm);detect(r.t);
+  }
+  finishFile();
+}
+window.__strike={get fps(){return fpsE},get delegate(){return landmarker&&landmarker.__d},get swings(){return swings},get history(){return history},get state(){return det.state},
+  get frames(){return frames.length},get kept(){return keep.size},
+  get last(){return last&&{m:last.m,J:last.J,clip:last.clip.length,seq:last.seq.length,keys:last.keys.length}},parseLabels,simulate,drawOverlay,get VW(){return VW},get VH(){return VH},get small(){return small},get rows(){return rows},get times(){return last&&Object.fromEntries(Object.entries(last.A.ix).map(([k,i])=>[k,+last.A.R[i].t.toFixed(3)]))},get clipB(){return last&&last.clip.map(f=>f.b)},get frameB(){return frames.map(f=>f.b)}};
 }
 </script>
 </body>

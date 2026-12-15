@@ -1,2 +1,2 @@
-{"name":"Strike Live","short_name":"Strike Live","start_url":"./","display":"standalone","orientation":"portrait","background_color":"#07120d","theme_color":"#0e3b2c",
+{"name":"Strike Live","short_name":"Strike Live","start_url":"./","display":"standalone","orientation":"portrait","background_color":"#0c0c0e","theme_color":"#0c0c0e",
  "icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"},{"src":"icon-180.png","sizes":"180x180","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
