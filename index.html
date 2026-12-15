@@ -67,6 +67,15 @@ th:first-child,td:first-child{text-align:left}
 th{color:var(--mute);font-weight:500}
 .scroll{overflow-x:auto}
 .avg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.lh{font:600 17px Inter,sans-serif;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:46px;padding:0 16px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.face{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;max-width:360px;aspect-ratio:2/1;background:#2b3a33;border-radius:40px 60px 30px 24px;padding:10px}
+.face button{border:1px dashed #6f8a7c;background:transparent;color:var(--mute);border-radius:10px;font-size:13px;cursor:pointer;min-height:44px}
+.face button[aria-pressed=true]{background:var(--acc);color:#fff;border-style:solid}
+#sRows tr{cursor:pointer}
+#label{z-index:5}
 .msg{padding:12px 14px;border-radius:12px;background:var(--card);border-left:4px solid var(--acc);margin:12px 0}
 @media(prefers-reduced-motion:reduce){#res{transition:none}}
 </style>
@@ -89,6 +98,7 @@ th{color:var(--mute);font-weight:500}
     <label>Hand<select id="hand"><option value="RH">Right-handed</option><option value="LH">Left-handed</option></select></label>
     <label>Your height (cm)<input id="height" type="text" inputmode="numeric" value="175"></label>
     <label>Club<select id="club"><option>Driver</option><option>Wood</option><option>Hybrid</option><option>Long iron</option><option selected>Mid iron</option><option>Short iron</option><option>Wedge</option></select></label>
+    <label>Compare with<select id="sex"><option value="m">Men's tour swings</option><option value="f">Women's tour swings</option></select></label>
     <label>Tracker<select id="model"><option value="full">Accurate</option><option value="lite">Fast (older phones)</option></select></label>
   </div>
   <label class="check"><input type="checkbox" id="voice" checked> Read feedback out loud</label>
@@ -102,7 +112,7 @@ th{color:var(--mute);font-weight:500}
   </div>
   <input id="file" type="file" accept="video/*" hidden>
   <div class="msg" id="err" hidden></div>
-  <p class="lead" style="font-size:13px">Runs entirely on your phone: no video leaves the device. Swings are saved on this phone only.</p>
+  <p class="lead" style="font-size:13px">Runs entirely on your phone: no video leaves the device. Swings are saved on this phone only.<br>Pro tempo benchmarks: GolfDB, McNally et al. 2019 (CC BY-NC 4.0), 1,400 tour swings.</p>
 </section>
 
 <section id="live" hidden>
@@ -116,6 +126,7 @@ th{color:var(--mute);font-weight:500}
     <div class="cmp" id="rCmp"></div>
   </div>
   <div id="dock">
+    <button class="b" id="labelBtn" disabled>Label</button>
     <button class="b" id="replayBtn" disabled>Replay</button>
     <button class="b" id="sessBtn">Session</button>
     <button class="b" id="stopBtn">Stop</button>
@@ -130,11 +141,23 @@ th{color:var(--mute);font-weight:500}
   <div class="strip" id="rpStrip"></div>
 </section>
 
+<section id="label" class="panel" hidden>
+  <div class="top"><h2 id="lTitle">Label shot</h2><button class="b ghost" id="lClose">Done</button></div>
+  <p style="color:var(--mute);margin-top:0">Labels teach your personal model. Impact needs tape or foot-powder spray on the face.</p>
+  <h3 class="lh">How was it?</h3><div class="chips" data-k="rating"><button data-v="good">👍 Good</button><button data-v="bad">👎 Bad</button></div>
+  <h3 class="lh">Contact</h3><div class="chips" data-k="contact"><button data-v="fat">Fat</button><button data-v="solid">Solid</button><button data-v="thin">Thin</button><button data-v="top">Topped</button></div>
+  <h3 class="lh">Start direction</h3><div class="chips" data-k="start"><button data-v="left">Left</button><button data-v="straight">Straight</button><button data-v="right">Right</button></div>
+  <h3 class="lh">Curve</h3><div class="chips" data-k="curve"><button data-v="left">Curves left</button><button data-v="none">Straight</button><button data-v="right">Curves right</button></div>
+  <h3 class="lh">Impact on the face</h3>
+  <div class="face" id="lFace"></div>
+  <p style="color:var(--mute);font-size:14px" id="lFaceNote"></p>
+</section>
+
 <section id="session" class="panel" hidden>
   <div class="top"><h2>Session</h2><button class="b ghost" id="sClose">Close</button></div>
   <div class="avg" id="sAvg"></div>
-  <div class="scroll"><table><thead><tr><th>#</th><th>Time</th><th>Score</th><th>Tempo</th><th>Path cm</th><th>Head cm</th><th>Hands cm</th></tr></thead><tbody id="sRows"></tbody></table></div>
-  <div class="row" style="margin-top:14px"><button class="b" id="sCsv">Download CSV</button><button class="b ghost" id="sClear">Clear session</button></div>
+  <div class="scroll"><table><thead><tr><th>#</th><th>Time</th><th>Score</th><th>Tempo</th><th>Path cm</th><th>Head cm</th><th>Hands cm</th><th>Labels</th></tr></thead><tbody id="sRows"></tbody></table></div>
+  <div class="row" style="margin-top:14px"><button class="b" id="sCsv">Download CSV</button><button class="b" id="sJson">Training file</button><button class="b ghost" id="sClear">Clear session</button></div>
   <p style="color:var(--mute);font-size:14px" id="sRef"></p>
 </section>
 
@@ -150,10 +173,10 @@ const store={get(k,d){try{const v=localStorage.getItem('sl_live_'+k);return v?JS
 
 // ---------- settings
 const prefs=store.get('prefs',{});
-for(const id of ['hand','height','club','model'])if(prefs[id]!=null)$('#'+id).value=prefs[id];
+for(const id of ['hand','height','club','model','sex'])if(prefs[id]!=null)$('#'+id).value=prefs[id];
 if(prefs.voice!=null)$('#voice').checked=prefs.voice;
-const savePrefs=()=>store.set('prefs',{hand:$('#hand').value,height:$('#height').value,club:$('#club').value,model:$('#model').value,voice:$('#voice').checked});
-for(const id of ['hand','height','club','model','voice'])$('#'+id).addEventListener('change',savePrefs);
+const savePrefs=()=>store.set('prefs',{sex:$('#sex').value,hand:$('#hand').value,height:$('#height').value,club:$('#club').value,model:$('#model').value,voice:$('#voice').checked});
+for(const id of ['hand','height','club','model','voice','sex'])$('#'+id).addEventListener('change',savePrefs);
 const err=m=>{$('#err').hidden=!m;$('#err').textContent=m||''};
 
 // ---------- state
@@ -201,11 +224,18 @@ function metrics(R0,W,H,hcm){
        downswing_outside_backswing_cm:ott==null?null:r1(ott),peak_hand_speed_ms:r1(cm(vmax)/100),dtl,frames:n}};
 }
 
+// ---------- pro benchmarks (GolfDB tour swings: tempo ratio percentiles 0,5,...,100)
+const BENCH={"m_driver": {"n": 512, "pct": [2.07, 2.53, 2.67, 2.81, 2.89, 3.0, 3.01, 3.12, 3.14, 3.22, 3.29, 3.38, 3.46, 3.57, 3.71, 3.85, 4.0, 4.31, 4.58, 5.0, 10.0], "back": 0.83}, "m_fairway": {"n": 116, "pct": [2.25, 2.54, 2.64, 2.75, 2.78, 2.86, 2.93, 3.0, 3.11, 3.14, 3.19, 3.25, 3.29, 3.33, 3.38, 3.49, 3.52, 3.66, 4.0, 4.16, 5.0], "back": 0.8}, "m_iron": {"n": 133, "pct": [2.19, 2.33, 2.43, 2.49, 2.56, 2.62, 2.71, 2.75, 2.83, 2.87, 2.88, 2.96, 3.0, 3.11, 3.17, 3.29, 3.38, 3.61, 3.83, 4.15, 6.72], "back": 0.77}, "m_all": {"n": 783, "pct": [2.07, 2.46, 2.61, 2.71, 2.81, 2.88, 2.97, 3.0, 3.1, 3.14, 3.19, 3.28, 3.33, 3.43, 3.52, 3.68, 3.86, 4.07, 4.41, 4.86, 10.0], "back": 0.8}, "f_driver": {"n": 440, "pct": [2.4, 2.85, 2.98, 3.05, 3.22, 3.29, 3.37, 3.44, 3.58, 3.71, 3.82, 3.95, 4.08, 4.2, 4.33, 4.43, 4.63, 4.83, 5.16, 5.72, 8.39], "back": 1.03}, "f_fairway": {"n": 46, "pct": [2.56, 2.76, 3.05, 3.11, 3.14, 3.19, 3.25, 3.34, 3.43, 3.43, 3.49, 3.55, 3.62, 3.84, 3.91, 4.09, 4.29, 4.38, 4.71, 4.86, 5.0], "back": 0.93}, "f_iron": {"n": 96, "pct": [2.45, 2.75, 3.0, 3.06, 3.14, 3.24, 3.25, 3.36, 3.4, 3.54, 3.62, 3.75, 3.93, 4.07, 4.12, 4.27, 4.3, 4.42, 4.57, 5.34, 6.05], "back": 0.97}, "f_all": {"n": 617, "pct": [2.4, 2.8, 3.0, 3.04, 3.2, 3.25, 3.34, 3.43, 3.56, 3.62, 3.75, 3.88, 4.0, 4.12, 4.27, 4.38, 4.5, 4.71, 5.0, 5.53, 8.39], "back": 1.0}};
+const CLUBMAP={'Driver':'driver','Wood':'fairway','Hybrid':'fairway','Long iron':'iron','Mid iron':'iron','Short iron':'iron','Wedge':'iron'};
+function bench(){const sx=$('#sex').value,k=sx+'_'+(CLUBMAP[$('#club').value]||'all');return BENCH[k]||BENCH[sx+'_all']}
+function pctOf(v,b){const P=b.pct;if(v<=P[0])return 0;if(v>=P[20])return 100;for(let i=0;i<20;i++)if(v<=P[i+1])return Math.round(5*(i+(v-P[i])/Math.max(1e-6,P[i+1]-P[i])));return 100}
+
 // ---------- score + coaching cue
 function judge(m){
+  const B=bench();
   const head=Math.hypot(m.head_side_cm,m.head_up_cm),post=Math.abs(m.posture_address_deg-m.posture_impact_deg);
   const P=[
-    ['tempo',Math.abs(m.tempo_ratio-3)*12,m.tempo_ratio<3?'Slower back. Count one, two, three to the top, four at impact.':'A touch quicker going back.'],
+    ['tempo',m.tempo_ratio<B.pct[2]?(B.pct[2]-m.tempo_ratio)*15:m.tempo_ratio>B.pct[18]?(m.tempo_ratio-B.pct[18])*10:0,m.tempo_ratio<B.pct[10]?`Slower back. Pros take about ${B.back} seconds to reach the top.`:'A touch quicker going back.'],
     ['path',m.downswing_outside_backswing_cm==null?0:Math.max(0,m.downswing_outside_backswing_cm-3)*2.5,'Over the top. Let your hands drop toward your back pocket before you turn.'],
     ['head',Math.max(0,head-6)*2,'Keep your head still over the ball.'],
     ['posture',Math.max(0,post-5)*2,'Keep your chest down through impact.'],
@@ -214,7 +244,7 @@ function judge(m){
   ];
   const score=Math.round(Math.max(20,Math.min(100,100-P.reduce((s,p)=>s+p[1],0))));
   const worst=P.reduce((a,b)=>b[1]>a[1]?b:a);
-  return {score,cue:worst[1]<4?'Great swing. Do that again.':worst[2],key:worst[0],head,post};
+  return {score,cue:worst[1]<4?'Great swing. Do that again.':worst[2],key:worst[0],head,post,B,pp:pctOf(m.tempo_ratio,B)};
 }
 const grade=(v,good,mid)=>v<=good?'':v<=mid?'mid':'bad';
 
@@ -317,22 +347,24 @@ function analyse(t){
   if(last&&last.clip)for(const f of last.clip){keep.delete(f)}
   const clip=frames.filter(f=>f.t>=tm(A.ix.take)-.3&&f.t<=tm(A.ix.fin));clip.forEach(f=>keep.add(f));
   last={n,A,m,J,clip,keys:['take','top','imp','fin'].map(k=>near(tm(A.ix[k])))};
-  const rec={n,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),club:$('#club').value,score:J.score,...m};
+  const d=new Date(),p2=v=>String(v).padStart(2,'0');const rec={n,date:`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`,time:d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),club:$('#club').value,score:J.score,tempo_pro_percentile:J.pp,...m,labels:{}};
   swings.push(rec);store.set('session',swings.slice(-300));
-  $('#count').textContent=swings.length;$('#replayBtn').disabled=false;
+  $('#count').textContent=swings.length;$('#replayBtn').disabled=false;$('#labelBtn').disabled=false;
   showResult(rec,J);status(`Swing ${n} measured`);
 }
 function showResult(m,J){
   $('#res').hidden=false;$('#res').style.opacity=1;
   $('#rScore').textContent=J.score;$('#rLabel').textContent=`swing ${m.n} · ${m.club}`;$('#cue').textContent=J.cue;
-  const T=[['Tempo',m.tempo_ratio+':1',grade(Math.abs(m.tempo_ratio-3),.4,.8)],
+  const B=J.B,lo=B.pct[2],hi=B.pct[18];
+  const T=[['Tempo · pros '+B.pct[10],m.tempo_ratio+':1',m.tempo_ratio>=lo&&m.tempo_ratio<=hi?'':(m.tempo_ratio>=B.pct[0]&&m.tempo_ratio<=B.pct[20]?'mid':'bad')],
     ['Path',m.downswing_outside_backswing_cm==null?'–':(m.downswing_outside_backswing_cm>0?'+':'')+m.downswing_outside_backswing_cm+' cm',m.downswing_outside_backswing_cm==null?'':grade(m.downswing_outside_backswing_cm,3,6)],
     ['Head',Math.round(J.head)+' cm',grade(J.head,6,10)],
-    ['Backswing',m.backswing_s.toFixed(2)+' s',grade(Math.max(0,.7-m.backswing_s),.05,.15)],
+    ['Backswing · pros '+B.back,m.backswing_s.toFixed(2)+' s',grade(Math.max(0,B.back-.12-m.backswing_s),.05,.15)],
     ['Posture',m.posture_address_deg+'°→'+m.posture_impact_deg+'°',grade(J.post,5,9)],
     ['Hands',(m.hands_higher_at_impact_cm>0?'+':'')+m.hands_higher_at_impact_cm+' cm',grade(m.hands_higher_at_impact_cm,8,13)]];
   $('#rTiles').innerHTML=T.map(([l,v,g])=>`<div class="t ${g}"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
-  $('#rCmp').textContent=ref?`vs your reference: tempo ${ref.tempo_ratio}:1, path ${ref.downswing_outside_backswing_cm??'–'} cm, score ${ref.score}`:'Tip: open Replay on a swing you like and set it as your reference.';
+  const pt=J.pp<=50?`Your tempo is quicker than ${100-J.pp}% of ${B.n} tour swings`:`Your tempo is slower than ${J.pp}% of ${B.n} tour swings`;
+  $('#rCmp').textContent=pt+'. '+(ref?`vs your reference: tempo ${ref.tempo_ratio}:1, path ${ref.downswing_outside_backswing_cm??'–'} cm, score ${ref.score}`:'Tip: open Replay on a swing you like and set it as your reference.');
   if($('#voice').checked&&'speechSynthesis' in window){
     const path=m.downswing_outside_backswing_cm==null?'':m.downswing_outside_backswing_cm>3?`Over the top ${Math.round(m.downswing_outside_backswing_cm)} centimetres. `:'Path good. ';
     const u=new SpeechSynthesisUtterance(`${J.score}. Tempo ${m.tempo_ratio} to 1. ${path}${J.cue}`);u.rate=1.05;
@@ -362,21 +394,43 @@ function drawStrip(){
     g.font=`600 ${Math.round(c.width/8)}px Inter,sans-serif`;g.lineWidth=4;g.strokeStyle='#000';g.strokeText(names[j],6,c.width/7);g.fillStyle='#fff';g.fillText(names[j],6,c.width/7);return c}));
 }
 
+// ---------- labels
+let lIdx=-1;
+const ZONES=[['high','toe'],['high','centre'],['high','heel'],['mid','toe'],['mid','centre'],['mid','heel'],['low','toe'],['low','centre'],['low','heel']];
+function openLabel(i){
+  lIdx=i;const s=swings[i];if(!s)return;const L=s.labels||{};
+  $('#lTitle').textContent=`Label swing ${s.n}`;$('#label').hidden=false;
+  for(const g of document.querySelectorAll('#label .chips'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',L[g.dataset.k]===b.dataset.v);
+  // face grid drawn toe-left for right-handers (as you look at the face)
+  const order=$('#hand').value==='RH'?[0,1,2]:[2,1,0];
+  $('#lFace').innerHTML=[0,1,2].map(r=>order.map(c=>{const z=ZONES[r*3+c],id=z.join('-');return `<button data-z="${id}" aria-pressed="${L.impact===id}">${z[0]} ${z[1]}</button>`}).join('')).join('');
+  $('#lFaceNote').textContent=L.impact?`Impact: ${L.impact.replace('-',' ')}`:'Tap where the mark is. Tap again to clear.';
+}
+function setLabel(k,v){const s=swings[lIdx];if(!s)return;s.labels=s.labels||{};if(s.labels[k]===v)delete s.labels[k];else s.labels[k]=v;store.set('session',swings);openLabel(lIdx)}
+$('#label').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.z)setLabel('impact',b.dataset.z);else{const g=b.closest('.chips');if(g)setLabel(g.dataset.k,b.dataset.v)}});
+$('#lClose').onclick=()=>{$('#label').hidden=true;if(!$('#session').hidden)openSession()};
+$('#labelBtn').onclick=()=>openLabel(swings.length-1);
+
 // ---------- session
 function openSession(){
   $('#session').hidden=false;const S=swings;
   const avg=k=>{const v=S.map(s=>s[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:'–'};
   $('#sAvg').innerHTML=[['Swings',S.length],['Avg score',avg('score')],['Avg tempo',avg('tempo_ratio')+(S.length?':1':'')]].map(([l,v])=>`<div class="t"><span>${l}</span><b>${esc(v)}</b></div>`).join('');
-  $('#sRows').innerHTML=S.slice().reverse().map(s=>`<tr><td>${s.n}</td><td>${esc(s.time)}</td><td>${s.score}</td><td>${s.tempo_ratio}</td><td>${s.downswing_outside_backswing_cm??'–'}</td><td>${Math.round(Math.hypot(s.head_side_cm,s.head_up_cm))}</td><td>${s.hands_higher_at_impact_cm}</td></tr>`).join('')||'<tr><td colspan="7">No swings yet</td></tr>';
+  $('#sRows').innerHTML=S.slice().reverse().map(s=>`<tr><td>${s.n}</td><td>${esc(s.time)}</td><td>${s.score}</td><td>${s.tempo_ratio}</td><td>${s.downswing_outside_backswing_cm??'–'}</td><td>${Math.round(Math.hypot(s.head_side_cm,s.head_up_cm))}</td><td>${s.hands_higher_at_impact_cm}</td><td>${esc(Object.values(s.labels||{}).join(' ')||'tap to label')}</td></tr>`).join('')||'<tr><td colspan="8">No swings yet</td></tr>';
+  [...$('#sRows').rows].forEach((tr,j)=>{if(S.length)tr.onclick=()=>openLabel(S.length-1-j)});
   $('#sRef').textContent=ref?`Reference: swing ${ref.n}, score ${ref.score}, tempo ${ref.tempo_ratio}:1.`:'No reference swing set yet.';
 }
 $('#sessBtn').onclick=openSession;$('#openSession').onclick=openSession;$('#sClose').onclick=()=>{$('#session').hidden=true};
 $('#sClear').onclick=()=>{swings=[];store.set('session',swings);$('#count').textContent=0;openSession()};
 $('#sCsv').onclick=()=>{
-  if(!swings.length)return;const keys=Object.keys(swings[0]);
-  const csv=[keys.join(',')].concat(swings.map(s=>keys.map(k=>JSON.stringify(s[k]??'')).join(','))).join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=`strike-live-${new Date().toLocaleDateString('en-CA')}.csv`;a.click();
+  if(!swings.length)return;const flat=swings.map(s=>{const {labels,...r}=s;for(const k of ['rating','contact','start','curve','impact'])r['label_'+k]=(labels||{})[k]??'';return r});
+  const keys=[...new Set(flat.flatMap(Object.keys))];
+  const csv=[keys.join(',')].concat(flat.map(s=>keys.map(k=>JSON.stringify(s[k]??'')).join(','))).join('\n');
+  dl(csv,'text/csv',`strike-live-${new Date().toLocaleDateString('en-CA')}.csv`);
 };
+function dl(text,type,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+$('#sJson').onclick=()=>{if(!swings.length)return;dl(JSON.stringify({schema:'strike-live/1',exported:new Date().toISOString(),settings:{hand:$('#hand').value,height_cm:num($('#height').value)},swings},null,1),'application/json',`strike-live-training-${new Date().toLocaleDateString('en-CA')}.json`)};
 $('#count').textContent=swings.length;
 
 // test hook
