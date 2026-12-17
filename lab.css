@@ -1,0 +1,156 @@
+:root{color-scheme:dark;--bg:#0b1011;--card:#141b1d;--card2:#20292b;--line:#2c3638;--ink:#f4f7f5;--mute:#a5b2b2;--acc:#bff765;--good:#80dabe}
+body,html{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.lab-bar{background:#101617;border-bottom:1px solid #273032}
+.lab-inner{max-width:1184px;padding:0 28px;min-height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.lab-bar a,.lab-bar button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14px/1.25 system-ui,sans-serif;color:#b2bfbe;white-space:nowrap}
+.lab-bar .lab-logo{color:white;font:900 italic 23px/1 system-ui,sans-serif;letter-spacing:-1.1px;gap:5px}
+.lab-logo span{color:var(--acc)}
+.lab-logo img{width:34px;height:34px;margin-right:6px;display:block}
+.lab-bar nav{display:flex;gap:6px}
+.lab-bar svg{width:19px;height:19px;flex:none}
+.lab-bar nav a{padding:12px 18px;border-radius:12px}
+.lab-bar nav a[aria-current]{background:#23321f;color:var(--acc)}
+.lab-bar button,#labHelp button{font-size:13px;min-height:39px;color:var(--ink);background:transparent;border:1px solid #364144;border-radius:11px;padding:9px 13px;cursor:pointer}
+.lab-bar a:hover,.lab-bar button:hover{color:var(--acc)}
+.lab-bar button[hidden]{display:none}
+#labHelp{width:min(420px,92vw);border:1px solid var(--line);border-radius:22px;background:var(--card);color:white;padding:24px}
+#labHelp::backdrop{background:#020606ca}
+#labHelp form{display:block;float:right}#labHelp button{font-size:22px;padding:2px 12px}
+#labHelp h2{font:700 23px system-ui}#labHelp p{color:var(--mute);margin:10px 0 18px;font-size:15px}#labHelp b{color:var(--acc)}
+button,select{transition:background .15s,border-color .15s}
+button:not(:disabled):hover,select:hover{border-color:#808f8b}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+main{max-width:1184px;padding:26px 28px 50px;margin:auto}
+h1,h2,h3,.big{font-family:system-ui,sans-serif;letter-spacing:-.035em}
+main button,main input,main select,.card,.box,main dialog{border-color:var(--line);background:var(--card2);color:var(--ink)}
+main .box,main .card,main dialog{background:var(--card);border:1px solid var(--line);border-radius:20px}
+main .primary,main .pick,.b.pri,#setup .go{background:var(--acc);border-color:var(--acc);color:#12200c;font-weight:750}
+main output,#angle,#prediction summary,main button b,#intro small{color:var(--acc)}
+main input[type=range],#seek{accent-color:var(--acc)}
+main .box h2,main .card h2{font-size:19px}
+main .toolbar{gap:10px}main .layout{margin-top:20px}
+.page-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.page-title h1,#setup .head h1{font:720 clamp(26px,3vw,34px)/1.15 system-ui;letter-spacing:-1.4px;color:var(--ink);margin:0;text-transform:none}
+.page-title small{color:var(--mute)}
+#setup .wrap{padding:26px 28px 36px;max-width:1184px}
+#setup .head{margin-bottom:22px}
+#setup .icon-b{border-radius:14px}
+#setup .practice{column-gap:24px}
+#setup .controls{background:var(--card);border-color:var(--line)}
+#setup .sec>h3{font-size:12px;color:#b6c3c2;letter-spacing:1.2px}
+#setup .chips button{border-color:#344042;background:#1a2224;color:#e2e9e7;border-radius:11px}
+#setup .chips button:hover{border-color:#778576}
+#setup .chips button[aria-pressed=true]{color:var(--acc);background:#23341f;border-color:#95c754}
+#setup .links .b{background:var(--card);min-height:94px;border-radius:18px;gap:4px}
+#setup .links .b:hover{background:#20292b}
+#setup .links .b svg{color:var(--acc);margin-bottom:3px}
+#setup .links b{font-weight:650}
+#setup .links .fine{color:var(--mute)}
+#setup .hero small{color:#d9ffa3}
+#setup .hero h2{font-size:clamp(30px,3vw,42px);line-height:1.02;margin:12px 0;letter-spacing:-1.75px}
+#setup .hero p{font-size:15px}
+#setup .hero{background-color:#102924}
+#setup #reps i{height:7px;width:36px}
+#setup #reps .hit{background:var(--acc)}
+#setup footer{margin-top:24px}
+#setup footer .fine{font-size:12px}
+#setup .go{border-radius:14px}
+#setup .go:hover,main .primary:hover,main .pick:hover{background:#d3ff94}
+#setup .hint{min-height:20px}
+#setup details.card{border-radius:16px}
+#setup .controls .sec+.sec{margin-top:24px}
+#setup .hero>div{width:66%}
+#setup .links .b svg,#setup .go svg{stroke-width:1.8}
+#setup .head .icon-b{width:auto;display:flex;padding:0 13px;gap:8px;background:var(--card);font:600 14px system-ui}
+#setup .icon-b svg{width:18px}
+#setup .hero:before{background:linear-gradient(90deg,#09211ef7,#0b211c99 47%,transparent 76%)}
+#setup .hero,#stage{box-shadow:inset 0 0 0 1px #ffffff0d}
+#setup .hero p{line-height:1.4}
+#setup .hero small{letter-spacing:1.7px}
+#setup .hero #drillStat{color:#ebf8f0}
+#setup #reps{margin:22px 0 8px}
+#setup .controls .sec:nth-child(2) .chips{display:grid;grid-template-columns:repeat(4,1fr)}
+#setup .controls .sec:nth-child(2) button{padding:0 4px}
+#setup .controls .sec:nth-child(2) button:last-child{grid-column:span 2}
+#setup .b:disabled{opacity:.5}
+@media(min-width:800px){
+ #setup .practice{grid-template-columns:1.15fr 1fr}
+ #setup .controls{padding:26px}
+ #setup .hero{min-height:300px}
+ #setup .hero>div{padding:34px}
+ #setup .review{align-self:end}
+}
+@media(max-width:840px){
+ .lab-inner{min-height:64px;padding:8px 16px;padding-top:calc(env(safe-area-inset-top) + 8px)}
+ .lab-bar .lab-logo{font-size:20px}.lab-logo img{width:30px;height:30px}
+ .lab-bar nav{position:fixed;bottom:0;left:0;right:0;z-index:3;justify-content:space-around;gap:3px;background:#111819;border-top:1px solid #30393b;padding:7px 8px calc(7px + env(safe-area-inset-bottom))}
+ .lab-bar nav a{flex:1;padding:7px 1px;flex-direction:column;gap:4px;font-size:12px}
+ .lab-bar nav a[aria-current]{background:transparent}
+ .lab-bar button{font-size:12px;padding:7px 10px}
+ main,#setup .wrap{padding:18px 16px calc(90px + env(safe-area-inset-bottom))}
+ #setup .head,.page-title{margin-bottom:14px}
+ #setup .head .icon-b{font-size:13px;min-height:38px;height:38px}
+ #setup .hero h2{font-size:29px}
+ #setup .hero p{font-size:13px}
+ #setup .hero>div{padding:18px}
+ #setup .hero{min-height:205px;background-size:cover}
+ #setup .hero small{font-size:11px}
+ #setup #reps{margin-top:16px}
+ #setup .controls .sec,#setup .controls .sec+.sec{margin-top:16px}
+ #setup .chips button{font-size:13px}
+ #setup .links{gap:7px}
+ #setup .links .b{padding:0 2px;font-size:13px}
+ #setup .go{margin-top:14px;min-height:51px}
+ #notice:not(:empty){bottom:calc(80px + env(safe-area-inset-bottom))}
+ body:has(#setup[hidden]) .lab-bar{display:none}
+}
+@media(max-width:370px){
+ #setup .chips button{font-size:12px}
+ #setup .links .b{font-size:12px}
+ .lab-bar .lab-logo{font-size:17px}
+ .lab-inner{gap:4px}
+ .lab-bar nav a{font-size:11px}
+}
+#intro h2{font-size:clamp(24px,4vw,54px);line-height:1.1;letter-spacing:-.05em;margin:8px 0}
+#capturePanel:has(#manual:disabled):has(#review[hidden]){display:none}
+.impact-page #stage{margin-bottom:16px}
+.impact-page .card #instruction{margin-top:0}
+.impact-page #arm:not(:disabled){border-color:#9fcd69;color:var(--acc)}
+.impact-page .card summary,.review-page .box summary{font-weight:600;cursor:pointer}
+.impact-page #tag{border-radius:20px;padding:6px 12px}
+.impact-page .toolbar button,.impact-page .toolbar select,.review-page .row button,.review-page .pick{min-height:46px;border-radius:12px}
+.review-page #stage{background:linear-gradient(90deg,#081817ea,#142624ab),url(course.svg) center/cover}
+.review-page .box{padding:20px}
+.review-page #empty h2{font-size:22px;margin-top:14px}
+.review-page #empty small{color:#e8f4ef}
+.review-page .box p{color:var(--mute)}
+.review-page article{gap:22px}
+.review-page #marks button{padding:12px 8px}
+.review-page #save:not(:disabled){color:#0b1011;background:var(--acc)}
+.review-page #time{font-size:13px}
+.review-page #empty svg{width:65px}
+#labHelp h2{padding-top:4px}
+@media(max-width:840px){
+ .impact-page .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .impact-page #device,.impact-page #demo{grid-column:span 2;width:100%}
+ .impact-page #demo{margin:0;background:transparent}
+ .impact-page #stage{margin-bottom:12px}
+ .impact-page .layout{margin-top:12px}
+ .impact-page #intro{top:33%}
+ .impact-page #intro small{font-size:10px}
+ .review-page .box{padding:14px}
+ .review-page #stage{height:clamp(220px,38vh,390px)}
+ .review-page #marks button{font-size:13px}
+ .review-page article{display:block}
+}
+.face button[aria-pressed=true]{color:#10201b}
+.review-page .pick{text-align:center}
+.lab-bar nav a[aria-current]{cursor:default}
+@media(max-width:799px){
+ #setup .controls{background:transparent}
+ #setup .hero{min-height:192px}
+ #setup .hero h2{margin:8px 0;font-size:27px}
+ #setup .hero>div{padding:16px}
+ #setup .links{margin-top:16px}
+ #setup .sec>h3{margin-bottom:8px}
+}

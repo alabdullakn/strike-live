@@ -2,15 +2,19 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Impact studio · Strike Live</title>
+<title>Impact studio · Strike Lab</title>
 <link rel="stylesheet" href="studio.css">
-<header><strong>STRIKE <i>LIVE</i></strong><span>Impact studio</span><small id="status">Local storage</small></header>
+<link rel="stylesheet" href="../lab.css">
+<link rel="manifest" href="../manifest.json"><link rel="icon" href="../icon.svg"><link rel="apple-touch-icon" href="../icon-180.png"><meta name="theme-color" content="#0b1011">
+<body class="impact-page">
+<script src="../lab.js" data-page="impact"></script>
 <main>
+<div class="page-title"><h1>Impact studio</h1><small id="status">Saved on this device</small></div>
 <div class="toolbar">
 <select id="club" aria-label="Club"></select>
 <button id="camera" class="primary">Start camera</button>
 <select id="device" hidden aria-label="Camera"></select>
-<button id="share">Link GSPro window</button>
+<button id="share">Link GSPro</button>
 <button id="import">Import clip</button><input type="file" accept="video/*" id="file" hidden>
 <button id="demo">Try demo</button>
 </div>
@@ -19,10 +23,10 @@
 <section>
 <div id="stage">
 <canvas width="960" height="540" aria-label="Camera or shot replay"></canvas>
-<div id="intro"><small>FACE-ON CAMERA</small><h1>See the strike.</h1><p>Record the moment of contact and trace the clubhead through your hitting zone.</p></div>
+<div id="intro"><small>FACE-ON CAMERA</small><h2>See the strike.</h2><p>Record the moment of contact and trace the clubhead through your hitting zone.</p></div>
 <span id="tag">Standby</span>
 </div>
-<div class="card">
+<div class="card" id="capturePanel">
 <div id="live">
 <p id="instruction">Start the webcam or explore a simulated shot with Try demo.</p>
 <div class="row"><button id="arm" disabled>Set ball position</button><button id="manual" disabled>Save last swing</button></div>
@@ -38,7 +42,7 @@
 <small>Experimental 2D slope. Use a level, face-on view. Perspective, blur and club rotation can distort it. This is not a measured attack angle.</small>
 </div>
 </div>
-<details class="card"><summary>How to set up your Anker</summary>
+<details class="card"><summary>Camera and GSPro setup</summary>
 <p>Mount it level, square to the target line, clear of the Spika sensors and the swing. Include the ball and at least 1 m of the approach. Use bright steady lighting. Select the camera and check the delivered frame rate.</p>
 <p>With the ball still and the club away, choose Set ball position and click the ball centre. The orange circle monitors a small area. Wait for Ready. The trigger looks for a sustained change after stillness. It can catch waggles or shadows. Replace the ball in the same spot to rearm. For manual capture, press Save last swing just after contact.</p>
 <p>Link only the GSPro window. Keep it visible. A snapshot of that window is taken 10 seconds after each trigger while linked. Confirm the shot matches before copying numbers. Unlink to cancel pending snapshots. No connector changes required.</p>

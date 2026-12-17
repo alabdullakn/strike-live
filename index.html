@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c0c0e">
+<meta name="theme-color" content="#0b1011">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
-<title>Strike Live</title>
+<title>Strike Lab</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0c0c0e;--card:#18181c;--card2:#222228;--line:#2e2e36;--ink:#f5f5f7;--mute:#9d9da8;--acc:#ff5533;--good:#4cc2ff;--mid:#ffcc00;--bad:#ff453a}
+:root{--bg:#0b1011;--card:#18181c;--card2:#222228;--line:#2e2e36;--ink:#f5f5f7;--mute:#9d9da8;--acc:#bff765;--good:#4cc2ff;--mid:#ffcc00;--bad:#ff453a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0}
@@ -120,14 +120,16 @@ th{color:var(--mute);font-weight:500}
 @media(prefers-reduced-motion:reduce){#res,.sw input,.sw input::after{transition:none}}
 </style>
 <link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="lab.css">
 </head>
-<body>
+<body class="practice-page">
+<script src="lab.js" data-page="practice"></script>
 
 <section id="setup">
  <div class="wrap">
   <div class="head">
-    <h1><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M3 27Q22 -14 41 27" fill="none" stroke="#ff6746" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="27" r="5" fill="white"/></svg>Strike <span>Live</span></h1>
-    <button class="icon-b" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5" fill="#18181c"/><circle cx="15" cy="17" r="2.5" fill="#18181c"/></svg></button>
+    <h1>Practice</h1>
+    <button class="icon-b" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5" fill="#18181c"/><circle cx="15" cy="17" r="2.5" fill="#18181c"/></svg>Settings</button>
   </div>
   <div class="practice">
     <div class="hero" aria-live="polite"><div>
@@ -151,7 +153,7 @@ th{color:var(--mute);font-weight:500}
     </div>
   </div>
 
-  <div class="sec"><h3>Tempo beeps</h3>
+  <div class="sec"><h3>Tempo guide</h3>
     <div class="chips" data-for="trainer">
       <button data-v="off">Off</button><button data-v="0.70">Quick</button><button data-v="0.80">Tour</button><button data-v="0.90">Smooth</button>
     </div>
@@ -165,19 +167,17 @@ th{color:var(--mute);font-weight:500}
   <div class="review">
   <div class="links">
     <button class="b" id="openSession"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 6h16M5 12h16M5 18h16M1 6h1M1 12h1M1 18h1"/></svg><b>Session</b><span class="fine" id="sessCount">0 swings</span></button>
-    <button class="b" id="openProgress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18l7-8 4 4 7-9m-7 0h7v7"/></svg><b>Progress</b><span class="fine">by day</span></button>
-    <label class="b" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6"/></svg><b>Import video</b><span class="fine">from photos</span></label>
+    <button class="b" id="openProgress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18l7-8 4 4 7-9m-7 0h7v7"/></svg><b>Progress</b><span class="fine">daily trends</span></button>
+    <label class="b" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6"/></svg><b>Import video</b><span class="fine">auto analysis</span></label>
   </div>
   <input id="file" type="file" accept="video/*" class="sr">
 
-  <a class="b" style="width:100%;margin-top:14px;text-decoration:none" href="studio/index.html">Impact studio · webcam &amp; clips</a>
-  <a class="b" style="width:100%;margin-top:14px;text-decoration:none" href="review.html">Manual review &amp; webcam test</a>
   <details class="card" id="howto">
-    <summary>How to set up the phone</summary>
+    <summary>Camera setup guide</summary>
     <div class="howto">
-      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><line x1="20" y1="80" x2="100" y2="80" stroke="#9d9da8" stroke-width="3"/><circle cx="85" cy="76" r="4" fill="#fff"/><circle cx="48" cy="26" r="7" fill="#f5f5f7"/><path d="M48 33 L44 58 L38 80 M44 58 L50 80 M46 40 L70 62" stroke="#f5f5f7" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="30" width="7" height="12" rx="2" fill="#ff5533"/><line x1="11" y1="42" x2="11" y2="80" stroke="#ff5533" stroke-width="2"/></svg>Behind your hands, pointing at the target. Or in front of you</div>
+      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><line x1="20" y1="80" x2="100" y2="80" stroke="#9d9da8" stroke-width="3"/><circle cx="85" cy="76" r="4" fill="#fff"/><circle cx="48" cy="26" r="7" fill="#f5f5f7"/><path d="M48 33 L44 58 L38 80 M44 58 L50 80 M46 40 L70 62" stroke="#f5f5f7" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="8" y="30" width="7" height="12" rx="2" fill="#bff765"/><line x1="11" y1="42" x2="11" y2="80" stroke="#bff765" stroke-width="2"/></svg>Behind your hands, pointing at the target. Or in front of you</div>
       <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><rect x="42" y="12" width="36" height="66" rx="6" fill="none" stroke="#f5f5f7" stroke-width="3"/><circle cx="60" cy="26" r="5" fill="#f5f5f7"/><path d="M60 31 L58 50 L54 70 M58 50 L63 70" stroke="#f5f5f7" stroke-width="3" fill="none"/></svg>About 3 m away, hip height, whole body in the picture</div>
-      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><path d="M30 60 Q60 10 90 60" stroke="#ff5533" stroke-width="4" fill="none"/><text x="60" y="82" fill="#f5f5f7" font-size="16" text-anchor="middle" font-family="Inter">3 : 1</text></svg>Swing. Feedback about 1 s after your finish</div>
+      <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><path d="M30 60 Q60 10 90 60" stroke="#bff765" stroke-width="4" fill="none"/><text x="60" y="82" fill="#f5f5f7" font-size="16" text-anchor="middle" font-family="Inter">3 : 1</text></svg>Swing. Feedback about 1 s after your finish</div>
     </div>
   </details>
   </div></div><footer>
@@ -240,7 +240,7 @@ th{color:var(--mute);font-weight:500}
   <div class="top"><h2>Replay</h2><button class="b" id="rpClose">Close</button></div>
   <div class="body">
     <canvas id="rp"></canvas>
-    <div class="legend"><span><i style="background:#4cc2ff"></i>Backswing hands</span><span><i style="background:#ff5533"></i>Downswing hands</span><span id="ghostKey"><i style="background:#fff"></i>Reference swing</span></div>
+    <div class="legend"><span><i style="background:#4cc2ff"></i>Backswing hands</span><span><i style="background:#bff765"></i>Downswing hands</span><span id="ghostKey"><i style="background:#fff"></i>Reference swing</span></div>
     <label class="sw"><span>Show reference swing<small id="ghostNote"></small></span><input type="checkbox" id="ghost" checked></label>
     <div class="row"><button class="b pri" id="rpPlay">Play slow-mo</button><button class="b" id="rpSave">Save clip</button><button class="b" id="rpRef">Set as reference</button></div>
     <p class="fine">Orange outside blue = over the top.</p>
@@ -311,7 +311,7 @@ function syncChips(){
   for(const g of document.querySelectorAll('.chips[data-for]'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',$('#'+g.dataset.for).value===b.dataset.v);
   $('#clubLive').value=$('#club').value;
   const tr=num($('#trainer').value);
-  $('#trainHint').textContent=tr?`Beep, ${tr.toFixed(2)} s to the top, ${(tr/3).toFixed(2)} s down. Starts when you're still at address.`:'Turn on three beeps for takeaway, top and impact.';
+  $('#trainHint').textContent=tr?`Beep, ${tr.toFixed(2)} s to the top, ${(tr/3).toFixed(2)} s down. Starts when you're still at address.`:'Choose a pace to hear three beats as you swing.';
 }
 function setVal(id,v){$('#'+id).value=v;savePrefs();syncChips()}
 for(const g of document.querySelectorAll('.chips[data-for]'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVal(g.dataset.for,b.dataset.v)});
@@ -324,9 +324,13 @@ $('#setClose').onclick=()=>{const h=num($('#height').value);if(!h||h<120||h>230)
 const err=m=>{$('#err').hidden=!m;$('#err').textContent=m||''};
 
 // ---------- offline (service worker caches the app, tracker and model)
-if('serviceWorker' in navigator&&location.protocol==='https:'){
-  navigator.serviceWorker.register('sw.js').then(()=>caches.open('strike-live-v4').then(c=>c.keys()).then(k=>{
-    $('#offline').textContent=k.some(r=>r.url.includes('pose_landmarker'))?'Works offline: the tracker is saved on this phone.':'Start once with internet to make it work offline.'})).catch(()=>{});
+if('caches' in window&&location.protocol==='https:'){
+  async function offlineStatus(){
+    const model=await caches.match(MODEL($('#model').value));
+    $('#offline').textContent=model?'Pose model saved on this device.':'Connect to the internet for your first camera session.';
+  }
+  offlineStatus().catch(()=>{});
+  navigator.serviceWorker?.addEventListener('controllerchange',()=>offlineStatus().catch(()=>{}));
 }
 
 // ---------- state
@@ -576,7 +580,7 @@ function drawOverlay(lm){
   if(ov.width!==Math.round(r.width*dpr)||ov.height!==Math.round(r.height*dpr)){ov.width=Math.round(r.width*dpr);ov.height=Math.round(r.height*dpr)}
   oc.clearRect(0,0,ov.width,ov.height);if(!lm||!VW)return;
   const s=Math.min(ov.width/VW,ov.height/VH),ox=(ov.width-VW*s)/2,oy=(ov.height-VH*s)/2,P=i=>[ox+lm[i][0]*VW*s,oy+lm[i][1]*VH*s];
-  oc.strokeStyle=det.state==='ready'||det.state==='cool'?'rgba(255,255,255,.85)':'#ff5533';oc.lineWidth=3*dpr;oc.lineCap='round';
+  oc.strokeStyle=det.state==='ready'||det.state==='cool'?'rgba(255,255,255,.85)':'#bff765';oc.lineWidth=3*dpr;oc.lineCap='round';
   for(const [a,b] of BONES){const p=P(a),q=P(b);oc.beginPath();oc.moveTo(p[0],p[1]);oc.lineTo(q[0],q[1]);oc.stroke()}
 }
 
@@ -685,7 +689,7 @@ function showResult(m,J,target,PI){
   T.push(['Posture',m.posture_address_deg+'→'+m.posture_impact_deg+'°','',grade(J.post,5,9)]);
   const mark={'':'✓',mid:'!',bad:'✕',info:''};
   $('#rTiles').innerHTML=T.slice(0,6).map(([l,v,x,g])=>`<div class="t ${g}"><span>${mark[g]} ${esc(l)}</span><b>${esc(v)}</b>${x?`<i>${esc(x)}</i>`:''}</div>`).join('');
-  if(PI){const seg=(z,x)=>`<rect x="${x}" y="4" width="30" height="24" rx="${z==='centre'?2:8}" fill="#ff5533" fill-opacity="${(.12+PI.P[z]*.88).toFixed(2)}" stroke="#ffffff33"/>`;
+  if(PI){const seg=(z,x)=>`<rect x="${x}" y="4" width="30" height="24" rx="${z==='centre'?2:8}" fill="#bff765" fill-opacity="${(.12+PI.P[z]*.88).toFixed(2)}" stroke="#ffffff33"/>`;
     $('#rImp').hidden=false;$('#rImp').innerHTML=`<svg viewBox="0 0 96 32" aria-hidden="true">${seg('heel',2)}${seg('centre',33)}${seg('toe',64)}</svg><div><b>${PI.P[PI.zone]>=.5?'Likely':'Maybe'} ${PI.zone}</b> <span>${PI.source==='model'?`your model · right ${Math.round(PI.acc*100)}% of the time`:'starter guess · label impacts to train it'}</span><small>heel · centre · toe</small></div>`}
   else $('#rImp').hidden=true;
   const pt=J.pp<=0?`Tempo quicker than all ${B.n} tour swings.`:J.pp>=100?`Tempo slower than all ${B.n} tour swings.`:J.pp<=50?`Tempo quicker than ${100-J.pp}% of ${B.n} tour swings.`:`Tempo slower than ${J.pp}% of ${B.n} tour swings.`;
@@ -732,7 +736,7 @@ function drawReplay(i){
   const g=c.getContext('2d'),A=last.A,k=c.width/A.W;g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.drawImage(b,0,0,c.width,c.height);
   const seg=(a,z,col)=>{g.strokeStyle=col;g.lineWidth=4;g.lineCap='round';g.beginPath();let s=false;
     for(let j=a;j<=z;j++){if(A.R[j].t>f.t)break;const p=A.hands[j];s?g.lineTo(p[0]*k,p[1]*k):(g.moveTo(p[0]*k,p[1]*k),s=true)}g.stroke()};
-  seg(A.ix.take,A.ix.top,'#4cc2ff');seg(A.ix.top,A.ix.imp,'#ff5533');
+  seg(A.ix.take,A.ix.top,'#4cc2ff');seg(A.ix.top,A.ix.imp,'#bff765');
   if($('#ghost').checked&&canGhost()){
     const p=phaseIndex(A,f.t),i0=Math.min(ref.seq.length-1,Math.floor(p)),i1=Math.min(ref.seq.length-1,i0+1),u=p-Math.floor(p),c0=A.hip[A.ix.take];
     const P=JOINTS.map((_,j)=>{const a=ref.seq[i0][j],z=ref.seq[i1][j];return[(c0[0]+(a[0]+(z[0]-a[0])*u)*A.body)*k,(c0[1]+(a[1]+(z[1]-a[1])*u)*A.body)*k]});
@@ -810,8 +814,8 @@ $('#sNew').onclick=()=>{if(!swings.length)return;if(Date.now()-newArm>3000){newA
 function dl(text,type,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
 const flatten=list=>list.map(s=>{const {labels,...r}=s;for(const k of ['rating','contact','start','curve','impact'])r['label_'+k]=(labels||{})[k]??'';return r});
 $('#sCsv').onclick=()=>{const F=flatten(history);if(!F.length)return;const keys=[...new Set(F.flatMap(Object.keys))];
-  dl([keys.join(',')].concat(F.map(s=>keys.map(k=>JSON.stringify(s[k]??'')).join(','))).join('\n'),'text/csv',`strike-live-all-${today()}.csv`)};
-$('#sJson').onclick=()=>{if(!history.length)return;dl(JSON.stringify({schema:'strike-live/2',exported:new Date().toISOString(),settings:{hand:$('#hand').value,height_cm:num($('#height').value)},swings:history},null,1),'application/json',`strike-live-training-${today()}.json`)};
+  dl([keys.join(',')].concat(F.map(s=>keys.map(k=>JSON.stringify(s[k]??'')).join(','))).join('\n'),'text/csv',`strike-lab-all-${today()}.csv`)};
+$('#sJson').onclick=()=>{if(!history.length)return;dl(JSON.stringify({schema:'strike-live/2',exported:new Date().toISOString(),settings:{hand:$('#hand').value,height_cm:num($('#height').value)},swings:history},null,1),'application/json',`strike-lab-training-${today()}.json`)};
 syncChips();$('#count').textContent=swings.length;updateHome();
 
 // ---------- progress over weeks (one chart per measure, single series)
@@ -826,7 +830,7 @@ function openProgress(){
   const Dd=days.map(d=>({d,n:by[d].length,score:mean(by[d],s=>s.score),tempo:mean(by[d],s=>s.tempo_ratio),path:mean(by[d],s=>s.downswing_outside_backswing_cm),head:mean(by[d],s=>s.view==='face-on'?null:Math.hypot(s.head_side_cm,s.head_up_cm))}));
   const B=benchFor(pClub);
   const C=[['score','Swing score','Higher is better',null],['tempo','Tempo ratio','Shaded: middle 80% of tour swings',[B.pct[2],B.pct[18]]],['path','Hand path (cm)','Behind-view swings. Shaded band within 3 cm of backswing',[-3,3]],['head','Head movement to impact (cm)','Shaded: steady (under 6 cm)',[0,6]]];
-  $('#pCharts').innerHTML=Dd.length?C.map(([k,t,s])=>`<div class="chart"><h3>${t}</h3><p>${s}</p><svg data-k="${k}" role="img" aria-label="${t} by day"></svg></div>`).join(''):'<p class="fine" style="margin-top:16px">No swings yet. Your trends appear here after your first session.</p>';
+  $('#pCharts').innerHTML=Dd.length?C.map(([k,t,s])=>`<div class="chart"><h3>${t}</h3><p>${s}</p><svg data-k="${k}" role="img" aria-label="${t} daily trends"></svg></div>`).join(''):'<p class="fine" style="margin-top:16px">No swings yet. Your trends appear here after your first session.</p>';
   for(const [k,,,band] of C){const svg=$(`#pCharts svg[data-k="${k}"]`);if(svg)drawLine(svg,Dd.filter(r=>r[k]!=null).map(r=>({x:r.d,y:r[k],n:r.n})),band)}
   $('#pRows').innerHTML=Dd.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${r.n}</td><td>${r.score??'–'}</td><td>${r.tempo==null?'–':tf(r.tempo)}</td><td>${r.path??'–'}</td><td>${r.head??'–'}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:left;color:var(--mute)">No swings yet</td></tr>';
 }
@@ -839,8 +843,8 @@ function drawLine(svg,P,band){
   const ticks=[...new Set([lo+pad,(lo+hi)/2,hi-pad].map(v=>Math.round(v*10)/10))];
   let s=ticks.map(v=>`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2e2e36" stroke-width="1"/><text x="${l-6}" y="${Y(v)+4}" fill="#9d9da8" font-size="11" text-anchor="end">${v}</text>`).join('');
   if(band)s+=`<rect x="${l}" width="${w-l-r}" y="${Y(band[1])}" height="${Math.max(0,Y(band[0])-Y(band[1]))}" fill="#ffffff" opacity=".08"/>`;
-  if(P.length>1)s+=`<polyline fill="none" stroke="#ff5533" stroke-width="2" stroke-linejoin="round" points="${P.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>`;
-  s+=P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4.5" fill="#ff5533" stroke="#18181c" stroke-width="2"/><circle data-i="${i}" cx="${X(i)}" cy="${Y(p.y)}" r="16" fill="transparent"/>`).join('');
+  if(P.length>1)s+=`<polyline fill="none" stroke="#bff765" stroke-width="2" stroke-linejoin="round" points="${P.map((p,i)=>X(i)+','+Y(p.y)).join(' ')}"/>`;
+  s+=P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4.5" fill="#bff765" stroke="#18181c" stroke-width="2"/><circle data-i="${i}" cx="${X(i)}" cy="${Y(p.y)}" r="16" fill="transparent"/>`).join('');
   const lab=i=>{const [,mo,d]=P[i].x.split('-');return `${+d}/${+mo}`};
   s+=`<text x="${X(0)}" y="${h-4}" fill="#9d9da8" font-size="11" text-anchor="${P.length<2?'middle':'start'}">${lab(0)}</text>`;
   if(P.length>1)s+=`<text x="${X(P.length-1)}" y="${h-4}" fill="#9d9da8" font-size="11" text-anchor="end">${lab(P.length-1)}</text>`;

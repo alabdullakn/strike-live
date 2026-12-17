@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const board=document.querySelector('canvas'),ctx=board.getContext('2d');
+const board=document.querySelector('#stage canvas'),ctx=board.getContext('2d');
 const surface=document.createElement('canvas'),g=surface.getContext('2d',{willReadFrequently:true});
 const fields=$('labels').elements;
 const clubs=['Driver','3W','5W','Hybrid','4i','5i','6i','7i','8i','9i','PW','GW','SW','LW'];
@@ -92,7 +92,7 @@ $('export').onclick=()=>{
 };
 function unlink(){
   screenStream?.getTracks().forEach(t=>t.stop());screenStream=null;
-  $('share').textContent='Link GSPro window';
+  $('share').textContent='Link GSPro';
 }
 $('share').onclick=async()=>{
   if(screenStream)return unlink();

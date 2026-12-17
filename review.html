@@ -2,19 +2,22 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Strike Live · Swing review</title>
+<title>Video review · Strike Lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0c0c0e;color:#f5f5f7;font:16px/1.45 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:20px 16px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}strong{font:italic 900 22px system-ui;letter-spacing:-1px}em,a{color:#ff795b}h1{font-size:26px;margin:0 0 14px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 8px}p,small{color:#bbbdc5;font-size:14px}button,select,.pick{font:600 14px system-ui;background:#25252b;border:1px solid #37373f;color:inherit;min-height:44px;border-radius:12px;padding:10px 13px;cursor:pointer;max-width:100%}button:disabled{opacity:.45}.pick{background:#ff704e;color:#150e08;position:relative;overflow:hidden}.pick:focus-within{outline:2px solid white}input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}input[type=range]{width:100%;accent-color:#ff704e;height:30px;margin:8px 0}.row>*{flex:auto}.box{background:#17171b;border:1px solid #303036;border-radius:19px;padding:16px;margin-bottom:12px}#stage{height:clamp(210px,47vh,485px);background:radial-gradient(ellipse at bottom,#193d32,#101c1b);border-radius:14px;display:grid;place-items:center;overflow:hidden;margin-top:14px}video{width:100%;height:100%;min-height:0;object-fit:contain}#empty{text-align:center;padding:20px;max-width:310px}svg{width:80px}output{color:#ffc5a8;font-size:14px;display:block;margin-top:10px;font-variant-numeric:tabular-nums}button b{display:block;font-weight:500;color:#ffab90;margin-top:4px}#result{font-size:19px;font-weight:700}summary{cursor:pointer;font-weight:600}#time{font:14px monospace;text-align:center} [hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#0b1011;color:#f5f5f7;font:16px/1.45 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:20px 16px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}strong{font:italic 900 22px system-ui;letter-spacing:-1px}em,a{color:#ff795b}h1{font-size:26px;margin:0 0 14px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 8px}p,small{color:#bbbdc5;font-size:14px}button,select,.pick{font:600 14px system-ui;background:#25252b;border:1px solid #37373f;color:inherit;min-height:44px;border-radius:12px;padding:10px 13px;cursor:pointer;max-width:100%}button:disabled{opacity:.45}.pick{background:#bff765;color:#150e08;position:relative;overflow:hidden}.pick:focus-within{outline:2px solid white}input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}input[type=range]{width:100%;accent-color:#bff765;height:30px;margin:8px 0}.row>*{flex:auto}.box{background:#17171b;border:1px solid #303036;border-radius:19px;padding:16px;margin-bottom:12px}#stage{height:clamp(210px,47vh,485px);background:radial-gradient(ellipse at bottom,#193d32,#101c1b);border-radius:14px;display:grid;place-items:center;overflow:hidden;margin-top:14px}video{width:100%;height:100%;min-height:0;object-fit:contain}#empty{text-align:center;padding:20px;max-width:310px}svg{width:80px}output{color:#ffc5a8;font-size:14px;display:block;margin-top:10px;font-variant-numeric:tabular-nums}button b{display:block;font-weight:500;color:#ffab90;margin-top:4px}#result{font-size:19px;font-weight:700}summary{cursor:pointer;font-weight:600}#time{font:14px monospace;text-align:center} [hidden]{display:none!important}
 @media(min-width:760px){article{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;align-items:start}}
 </style>
+<link rel="stylesheet" href="lab.css">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#0b1011">
+<body class="review-page">
+<script src="lab.js" data-page="review"></script>
 <main>
-<header><strong>STRIKE <em>LIVE</em></strong><small>On-device review</small></header>
-<h1>Swing review</h1>
+<div class="page-title"><h1>Video review</h1><small>Slow motion and swing timing</small></div>
 <article>
 <section class="box">
 <div class="row"><label class="pick">Open video<input id="file" type="file" accept="video/*"></label><button id="test">Test webcam</button></div>
 <div id="stage">
-<div id="empty"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M5 58Q50 -43 95 58" fill="none" stroke="#ff704e" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="58" r="11" fill="white"/></svg><h2>Review a saved swing</h2><small>Choose a clip from your device. Video stays here, even when you’re offline.</small></div>
+<div id="empty"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M5 58Q50 -43 95 58" fill="none" stroke="#bff765" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="58" r="11" fill="white"/></svg><h2>Review a saved swing</h2><small>Choose a clip from your device. Video stays here, even when you’re offline.</small></div>
 <video muted playsinline hidden></video>
 </div>
 <output id="message" role="status"></output>
