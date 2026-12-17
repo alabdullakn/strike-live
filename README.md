@@ -16,3 +16,9 @@ Each five measured reps makes one set. The next valid rep starts another set. Sw
 ## Test locally
 
 Run `python -m http.server 8075` from the project root. With Python Playwright and Chromium installed, run `python tests/practice.py` in another terminal. The test feeds synthetic landmarks through the swing detector. Use HTTPS for camera access on a phone.
+
+## Standalone swing review
+
+Download the branch ZIP, extract it and open review.html in desktop Chrome or Edge. The page has no external dependencies. If your browser restricts local files, use the localhost instructions above and visit /review.html. Mark three moments in a saved clip and export the timing as CSV before changing clips. Use constant-speed footage.
+
+Test webcam requests 120 fps and shows the negotiated mode and, when supported, browser frame delivery over five seconds. The count can include duplicate frames. It does not validate exposure, measure attack angle or connect to GSPro.

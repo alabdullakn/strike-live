@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strike Live · Swing review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c0c0e;color:#f5f5f7;font:16px/1.45 system-ui,sans-serif}main{max-width:930px;margin:auto;padding:20px 16px}header,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:24px}strong{font:italic 900 22px system-ui;letter-spacing:-1px}em,a{color:#ff795b}h1{font-size:26px;margin:0 0 14px;letter-spacing:-1px}h2{font-size:17px;margin:0 0 8px}p,small{color:#bbbdc5;font-size:14px}button,select,.pick{font:600 14px system-ui;background:#25252b;border:1px solid #37373f;color:inherit;min-height:44px;border-radius:12px;padding:10px 13px;cursor:pointer;max-width:100%}button:disabled{opacity:.45}.pick{background:#ff704e;color:#150e08;position:relative;overflow:hidden}.pick:focus-within{outline:2px solid white}input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}input[type=range]{width:100%;accent-color:#ff704e;height:30px;margin:8px 0}.row>*{flex:auto}.box{background:#17171b;border:1px solid #303036;border-radius:19px;padding:16px;margin-bottom:12px}#stage{height:clamp(210px,47vh,485px);background:radial-gradient(ellipse at bottom,#193d32,#101c1b);border-radius:14px;display:grid;place-items:center;overflow:hidden;margin-top:14px}video{width:100%;height:100%;min-height:0;object-fit:contain}#empty{text-align:center;padding:20px;max-width:310px}svg{width:80px}output{color:#ffc5a8;font-size:14px;display:block;margin-top:10px;font-variant-numeric:tabular-nums}button b{display:block;font-weight:500;color:#ffab90;margin-top:4px}#result{font-size:19px;font-weight:700}summary{cursor:pointer;font-weight:600}#time{font:14px monospace;text-align:center} [hidden]{display:none!important}
+@media(min-width:760px){article{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;align-items:start}}
+</style>
+<main>
+<header><strong>STRIKE <em>LIVE</em></strong><small>On-device review</small></header>
+<h1>Swing review</h1>
+<article>
+<section class="box">
+<div class="row"><label class="pick">Open video<input id="file" type="file" accept="video/*"></label><button id="test">Test webcam</button></div>
+<div id="stage">
+<div id="empty"><svg viewBox="0 0 100 74" aria-hidden="true"><path d="M5 58Q50 -43 95 58" fill="none" stroke="#ff704e" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="58" r="11" fill="white"/></svg><h2>Review a saved swing</h2><small>Choose a clip from your device. Video stays here, even when you’re offline.</small></div>
+<video muted playsinline hidden></video>
+</div>
+<output id="message" role="status"></output>
+<div id="controls" hidden>
+<input type="range" id="seek" aria-label="Video position" min="0" step=".001" value="0">
+<div class="row"><button id="back" aria-label="Step back">−</button><button id="play">Play</button><button id="next" aria-label="Step forward">+</button><span id="time"></span></div>
+<p class="row">Step size <select id="fps" aria-label="Steps per second"><option>24</option><option selected>30</option><option>33</option><option>60</option><option>120</option><option>240</option></select> per second
+<select id="speed" aria-label="Playback speed"><option value=".25">¼ speed</option><option value=".5">½ speed</option><option value="1">Normal</option></select></p>
+<small>Match the step size to the saved video’s frame rate. Steps use time and may skip or repeat frames.</small>
+</div>
+<div id="camera" hidden><p>Keep this tab visible. Move a club slowly through the picture to check framing.</p><select id="device" aria-label="Webcam"></select><output id="rate"></output></div>
+</section>
+<aside>
+<section class="box">
+<h2>Mark your tempo</h2>
+<p>Pause at the first move back, the change of direction at the top, then ball contact. Tap each marker to save its time.</p>
+<div class="row" id="marks"><button disabled>Takeaway<b>–</b></button><button disabled>Top<b>–</b></button><button disabled>Impact<b>–</b></button></div>
+<output id="result" aria-live="polite"></output>
+<p id="hint">Use a clip with a consistent playback speed. Variable slow motion distorts timing.</p>
+<div class="row"><button id="clear" disabled>Reset marks</button><button id="save" disabled>Save CSV</button></div>
+</section>
+<details class="box"><summary>Set up the impact camera</summary>
+<p>Use an independent mount clear of the Spika sensors and swing path. Aim face-on, perpendicular to the target line. Include the ball and the approach of the club.</p>
+<p>Choose Test webcam, then select your Anker. The browser requests 120 fps. The test reports the negotiated mode and counts frames delivered to the browser over five seconds. Browser limits and repeated frames can affect this reading.</p>
+<p>Check a recorded shot for blur before trusting any club tracking. This tool measures timing only. It cannot determine attack angle or face contact.</p></details>
+<small>Save your marks before switching clips or opening the camera. Nothing is uploaded.</small>
+</aside>
+</article>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), video=document.querySelector('video');
+const marks=[...document.querySelectorAll('#marks button')];
+let times=[],url,stream,sample,generation=0,report;
+function refresh(){
+  marks.forEach((btn,i)=>{
+    btn.disabled=el('controls').hidden;
+    btn.querySelector('b').textContent=times[i]==null?'–':times[i].toFixed(3)+' s';
+  });
+  el('clear').disabled=!times.length;
+  el('save').disabled=true;
+  el('result').textContent='';
+  report=null;
+  const [a,b,c]=times;
+  if([a,b,c].some(t=>t==null))return;
+  if(!(a<b&&b<c)){el('result').textContent='Check the order of your markers.';return}
+  const back=b-a,down=c-b,ratio=back/down;
+  el('result').textContent='Tempo '+ratio.toFixed(2)+' : 1';
+  el('hint').textContent=back.toFixed(3)+' s back · '+down.toFixed(3)+' s down in the video. Compare with your best strikes using the same club.';
+  report=[a,b,c,back,down,ratio].map(n=>n.toFixed(4));
+  el('save').disabled=false;
+}
+const hint=el('hint').textContent;
+function clearMarks(){times=[];el('hint').textContent=hint;refresh()}
+function reset(){
+  generation++;
+  sample?.stop();sample=null;
+  if(stream)stream.getTracks().forEach(t=>t.stop());
+  stream=null;
+  video.onerror=video.onloadedmetadata=null;
+  video.pause();video.srcObject=null;video.removeAttribute('src');video.load();
+  if(url)URL.revokeObjectURL(url);
+  url=null;
+  el('controls').hidden=el('camera').hidden=video.hidden=true;
+  el('empty').hidden=false;
+  el('test').textContent='Test webcam';
+  el('message').textContent=el('rate').textContent='';
+  clearMarks();
+}
+function fail(message){reset();el('message').textContent=message}
+function sync(){
+  el('seek').value=video.currentTime;
+  el('time').textContent=video.currentTime.toFixed(3)+' s';
+}
+el('file').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';reset();
+  video.onerror=()=>fail('Cannot play this clip. Try an H.264 MP4.');
+  video.onloadedmetadata=()=>{
+    if(!Number.isFinite(video.duration)||video.duration<=0)return fail('Clip duration unavailable. Export a standard MP4.');
+    el('seek').max=video.duration;
+    el('controls').hidden=video.hidden=false;el('empty').hidden=true;
+    video.playbackRate=+el('speed').value;
+    sync();refresh();
+  };
+  video.src=url=URL.createObjectURL(file);
+};
+video.ontimeupdate=sync;
+video.onplay=()=>el('play').textContent='Pause';
+video.onpause=()=>el('play').textContent='Play';
+el('play').onclick=()=>video.paused?video.play():video.pause();
+el('speed').onchange=e=>video.playbackRate=+e.target.value;
+function jump(t){video.pause();video.currentTime=Math.max(0,Math.min(t,video.duration));sync()}
+el('seek').oninput=e=>jump(+e.target.value);
+el('back').onclick=()=>jump(video.currentTime-1/+el('fps').value);
+el('next').onclick=()=>jump(video.currentTime+1/+el('fps').value);
+marks.forEach((btn,i)=>btn.onclick=()=>{video.pause();times[i]=video.currentTime;el('hint').textContent=hint;refresh()});
+el('clear').onclick=clearMarks;
+el('save').onclick=()=>{
+  if(!report)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['takeaway_s,top_s,impact_s,backswing_s,downswing_s,tempo_ratio\n'+report.join(',')+'\n'],{type:'text/csv'}));
+  a.download='strike-tempo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+async function test(id){
+  reset();const run=generation;
+  el('test').textContent='Stop webcam';
+  el('message').textContent='Opening camera…';
+  try{
+    const media=await navigator.mediaDevices.getUserMedia({audio:false,video:{
+      deviceId:id?{exact:id}:undefined,frameRate:{ideal:120},width:{ideal:1280},height:{ideal:720}
+    }});
+    if(run!==generation){media.getTracks().forEach(t=>t.stop());return}
+    stream=media;
+    const track=media.getVideoTracks()[0];
+    track.onended=()=>{if(run===generation)fail('Camera disconnected.')};
+    video.srcObject=media;video.playbackRate=1;video.hidden=false;el('empty').hidden=true;
+    await video.play();
+    const devices=await navigator.mediaDevices.enumerateDevices();
+    if(run!==generation)return;
+    const mode=track.getSettings();
+    el('device').replaceChildren(...devices.filter(d=>d.kind==='videoinput').map(d=>new Option(d.label||'Webcam',d.deviceId)));
+    el('device').value=mode.deviceId;
+    el('camera').hidden=false;
+    el('message').textContent=mode.width+' × '+mode.height+' · '+(mode.frameRate?.toFixed(1)??'unknown')+' fps negotiated';
+    if(!window.MediaStreamTrackProcessor){el('rate').textContent='Frame counting unavailable. Try desktop Chrome or Edge.';return}
+    const probe=sample=track.clone();
+    const reader=new MediaStreamTrackProcessor({track:probe}).readable.getReader();
+    let start,count=0;
+    el('rate').textContent='Sampling for 5 seconds…';
+    try{
+      while(run===generation){
+        const {value,done}=await reader.read();
+        if(done||run!==generation){value?.close();break}
+        value.close();
+        const now=performance.now();
+        if(!start){start=now;continue}
+        count++;
+        if(now-start>=5000){
+          el('rate').textContent=(1000*count/(now-start)).toFixed(1)+' fps delivered · '+count+' frame intervals';
+          break;
+        }
+      }
+    }finally{probe.stop();await reader.cancel()}
+  }catch(e){if(run===generation)fail('Camera unavailable. Check browser permission and close other camera apps. Try desktop Chrome or Edge.')}
+}
+el('test').onclick=()=>el('test').textContent==='Test webcam'?test():reset();
+el('device').onchange=e=>test(e.target.value);
+window.addEventListener('pagehide',reset);
+</script>
+</html>
