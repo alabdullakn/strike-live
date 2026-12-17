@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impact studio · Strike Live</title>
+<link rel="stylesheet" href="studio.css">
+<header><strong>STRIKE <i>LIVE</i></strong><span>Impact studio</span><small id="status">Local storage</small></header>
+<main>
+<div class="toolbar">
+<select id="club" aria-label="Club"></select>
+<button id="camera" class="primary">Start camera</button>
+<select id="device" hidden aria-label="Camera"></select>
+<button id="share">Link GSPro window</button>
+<button id="import">Import clip</button><input type="file" accept="video/*" id="file" hidden>
+<button id="demo">Try demo</button>
+</div>
+<dialog id="trim"><h2>Find impact</h2><p>Pause near contact. Pick the saved file’s frame rate. Import samples the surrounding ½ second by time. Some frames may repeat or be skipped.</p><video id="movie" controls playsinline muted></video><div class="row"><select id="fps" aria-label="Saved frame rate"><option>24</option><option selected>30</option><option>33</option><option>60</option><option>120</option><option>240</option></select> fps <button id="extract" class="primary">Save impact clip</button><button id="cancel">Cancel</button></div><p id="progress"></p></dialog>
+<div class="layout">
+<section>
+<div id="stage">
+<canvas width="960" height="540" aria-label="Camera or shot replay"></canvas>
+<div id="intro"><small>FACE-ON CAMERA</small><h1>See the strike.</h1><p>Record the moment of contact and trace the clubhead through your hitting zone.</p></div>
+<span id="tag">Standby</span>
+</div>
+<div class="card">
+<div id="live">
+<p id="instruction">Start the webcam or explore a simulated shot with Try demo.</p>
+<div class="row"><button id="arm" disabled>Set ball position</button><button id="manual" disabled>Save last swing</button></div>
+</div>
+<div id="review" hidden>
+<input type="range" id="seek" min="0" value="0" aria-label="Replay position">
+<div class="row"><button id="prev" aria-label="Previous frame">−1</button><button id="play">Play ¼×</button><button id="next" aria-label="Next frame">+1</button><output id="time"></output><button id="close">Exit replay</button></div>
+<small id="timing"></small>
+<h3>Clubhead trace</h3>
+<p>Set impact at the first frame where the ball moves. Step back and click the same spot on the clubhead in 3–6 frames before impact. Click a point again to remove it.</p>
+<div class="row"><button id="impact">Set impact</button><button id="track">Follow colour</button><button id="clear">Clear trace</button></div>
+<output id="angle"></output>
+<small>Experimental 2D slope. Use a level, face-on view. Perspective, blur and club rotation can distort it. This is not a measured attack angle.</small>
+</div>
+</div>
+<details class="card"><summary>How to set up your Anker</summary>
+<p>Mount it level, square to the target line, clear of the Spika sensors and the swing. Include the ball and at least 1 m of the approach. Use bright steady lighting. Select the camera and check the delivered frame rate.</p>
+<p>With the ball still and the club away, choose Set ball position and click the ball centre. The orange circle monitors a small area. Wait for Ready. The trigger looks for a sustained change after stillness. It can catch waggles or shadows. Replace the ball in the same spot to rearm. For manual capture, press Save last swing just after contact.</p>
+<p>Link only the GSPro window. Keep it visible. A snapshot of that window is taken 10 seconds after each trigger while linked. Confirm the shot matches before copying numbers. Unlink to cancel pending snapshots. No connector changes required.</p>
+<p>Follow colour searches for an isolated, brightly coloured marker on the clubhead. Select a pre-impact frame with a clear marker, press Follow colour and click it. Inspect the trace and correct any mistakes manually.</p>
+<p>Keep this page running. Minimized windows can slow capture. Shots stay in this browser profile and can be lost if storage is cleared. Export important results and save clips before changing folders or browsers.</p></details>
+</section>
+<aside>
+<div class="card" id="record" hidden>
+<h2>Shot details</h2>
+<p id="linkState"></p><a id="screenLink" target="_blank" rel="noopener" hidden><img id="screen" alt="GSPro shot snapshot"></a>
+<details id="prediction"><summary>Personal strike estimate</summary><p id="estimate"></p><small>Uses same-club speed, smash and spin. Only enter strike labels you verified independently.</small></details>
+<form id="labels">
+<label>Club<select name="club"></select></label>
+<label>Strike<select name="strike"><option value="">Unknown</option><option>Heel</option><option>Centre</option><option>Toe</option></select></label>
+<label>Carry (m)<input name="carry" type="number" min="0" step="any"></label>
+<label>Spin (rpm)<input name="spin" type="number" min="0" step="any"></label>
+<label>Ball (km/h)<input name="ball" type="number" min="0" step="any"></label>
+<label>Club (km/h)<input name="speed" type="number" min="0" step="any"></label>
+<button class="primary">Save details</button><button id="download" type="button">Save replay</button>
+</form>
+</div>
+<div class="card">
+<div class="row"><h2>Shot library</h2><button id="export">CSV</button></div>
+<p id="summary"></p><div id="list"></div>
+</div>
+<div class="card"><h2>Practice cue</h2><p id="coach"></p></div>
+</aside>
+</div>
+<p id="notice" role="status"></p>
+</main>
+<script src="model.js"></script>
+<script src="studio.js"></script>
+</html>
