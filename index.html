@@ -119,16 +119,31 @@ th{color:var(--mute);font-weight:500}
 .tip{position:fixed;pointer-events:none;background:#000e;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;z-index:9}
 @media(prefers-reduced-motion:reduce){#res,.sw input,.sw input::after{transition:none}}
 </style>
+<link rel="stylesheet" href="practice.css">
 </head>
 <body>
 
 <section id="setup">
  <div class="wrap">
   <div class="head">
-    <h1 style="font-size:42px">Strike Live</h1>
+    <h1><svg viewBox="0 0 44 36" aria-hidden="true"><path d="M3 27Q22 -14 41 27" fill="none" stroke="#ff6746" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="27" r="5" fill="white"/></svg>Strike <span>Live</span></h1>
     <button class="icon-b" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.5" fill="#18181c"/><circle cx="15" cy="17" r="2.5" fill="#18181c"/></svg></button>
   </div>
-  <p class="hint" style="margin-top:6px">Phone behind you, hit balls, hear your feedback.</p>
+  <div class="practice">
+    <div class="hero" aria-live="polite"><div>
+      <small id="drillType"></small>
+      <h2 id="drillTitle"></h2>
+      <p id="drillTip"></p>
+      <div id="reps" aria-hidden="true"></div>
+      <div id="drillStat"></div>
+    </div></div>
+    <div class="controls">
+    <div class="sec"><h3>Practice focus</h3>
+      <select id="focus" hidden><option>Tempo</option><option>Hand path</option><option>Free</option></select>
+      <div class="chips" data-for="focus">
+        <button data-v="Tempo">Tempo</button><button data-v="Hand path">Hand path</button><button data-v="Free">Free swing</button>
+      </div>
+    </div>
 
   <div class="sec"><h3>Club</h3>
     <div class="chips" data-for="club">
@@ -143,13 +158,15 @@ th{color:var(--mute);font-weight:500}
     <p class="hint" id="trainHint"></p>
   </div>
 
-  <button class="b pri go" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Start</button>
+  <button class="b pri go" id="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Start camera</button>
   <div class="msg" id="err" hidden></div>
 
+  </div>
+  <div class="review">
   <div class="links">
-    <button class="b" id="openSession"><b>Session</b><span class="fine" id="sessCount">0 swings</span></button>
-    <button class="b" id="openProgress"><b>Progress</b><span class="fine">by day</span></button>
-    <label class="b" for="file"><b>Test video</b><span class="fine">from photos</span></label>
+    <button class="b" id="openSession"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 6h16M5 12h16M5 18h16M1 6h1M1 12h1M1 18h1"/></svg><b>Session</b><span class="fine" id="sessCount">0 swings</span></button>
+    <button class="b" id="openProgress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18l7-8 4 4 7-9m-7 0h7v7"/></svg><b>Progress</b><span class="fine">by day</span></button>
+    <label class="b" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M3 15v6h18v-6"/></svg><b>Import video</b><span class="fine">from photos</span></label>
   </div>
   <input id="file" type="file" accept="video/*" class="sr">
 
@@ -161,8 +178,9 @@ th{color:var(--mute);font-weight:500}
       <div><svg viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="10" fill="#222228"/><path d="M30 60 Q60 10 90 60" stroke="#ff5533" stroke-width="4" fill="none"/><text x="60" y="82" fill="#f5f5f7" font-size="16" text-anchor="middle" font-family="Inter">3 : 1</text></svg>Swing. Feedback about 1 s after your finish</div>
     </div>
   </details>
+  </div></div><footer>
   <p class="fine" id="offline" style="margin-top:16px"></p>
-  <p class="fine">Everything runs on this phone; no video is uploaded. Tour tempo: GolfDB, McNally et al. 2019 (CC BY-NC 4.0).</p>
+  <p class="fine">Video stays on this device. Pose measurements are estimates.<br>Tour tempo from GolfDB, McNally et al. 2019 (CC BY-NC 4.0).</p></footer>
  </div>
 </section>
 
@@ -246,7 +264,7 @@ th{color:var(--mute);font-weight:500}
 <section id="session" class="panel" hidden>
   <div class="top"><h2>Session</h2><button class="b" id="sClose">Close</button></div>
   <div class="body">
-    <div class="avg" id="sAvg"></div>
+    <div class="avg" id="sAvg"></div><div id="drillSummary"></div>
     <div class="scroll"><table><thead><tr><th>#</th><th>Club</th><th>Score</th><th>Tempo</th><th>Path</th><th>Labels</th></tr></thead><tbody id="sRows"></tbody></table></div>
     <div class="row"><button class="b" id="sCsv">Download CSV</button><button class="b" id="sJson">Training file</button><button class="b" id="sNew">New session</button></div>
     <p class="fine" id="sRef"></p>
@@ -280,17 +298,18 @@ const CLUBNAME={'Long iron':'4–5 iron','Mid iron':'6–7 iron','Short iron':'8
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 
 // ---------- settings: hidden selects hold the values, chip rows drive them
-const SET=['hand','height','club','model','sex','trainer'];
+const SET=['hand','height','club','model','sex','trainer','focus'];
 const prefs=store.get('prefs',{});
 for(const id of SET){const el=$('#'+id),v=prefs[id];if(v==null)continue;if(el.options&&![...el.options].some(o=>o.value===v))continue;el.value=v}
 for(const id of ['voice','listen'])if(prefs[id]!=null)$('#'+id).checked=prefs[id];
 if(!SR){$('#listen').checked=false;$('#listen').disabled=true;$('#listenNote').textContent='Not supported in this browser'}
 const savePrefs=()=>{const o={};for(const id of SET)o[id]=$('#'+id).value;o.voice=$('#voice').checked;o.listen=$('#listen').checked;store.set('prefs',o)};
 function syncChips(){
+  renderDrill();
   for(const g of document.querySelectorAll('.chips[data-for]'))for(const b of g.querySelectorAll('button'))b.setAttribute('aria-pressed',$('#'+g.dataset.for).value===b.dataset.v);
   $('#clubLive').value=$('#club').value;
   const tr=num($('#trainer').value);
-  $('#trainHint').textContent=tr?`Beep, ${tr.toFixed(2)} s to the top, ${(tr/3).toFixed(2)} s down. Starts when you're still at address.`:'Three beeps at the tour 3:1 rhythm. Swing with them.';
+  $('#trainHint').textContent=tr?`Beep, ${tr.toFixed(2)} s to the top, ${(tr/3).toFixed(2)} s down. Starts when you're still at address.`:'Turn on three beeps for takeaway, top and impact.';
 }
 function setVal(id,v){$('#'+id).value=v;savePrefs();syncChips()}
 for(const g of document.querySelectorAll('.chips[data-for]'))g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVal(g.dataset.for,b.dataset.v)});
@@ -299,8 +318,7 @@ $('#clubLive').onchange=e=>setVal('club',e.target.value);
 for(const id of ['height','voice','listen'])$('#'+id).addEventListener('change',savePrefs);
 $('#openSettings').onclick=()=>{$('#settings').hidden=false};
 $('#setClose').onclick=()=>{const h=num($('#height').value);if(!h||h<120||h>230)$('#height').value=175;savePrefs();$('#settings').hidden=true};
-if(!store.get('seen',false)){$('#howto').open=true;store.set('seen',true)}
-syncChips();
+
 const err=m=>{$('#err').hidden=!m;$('#err').textContent=m||''};
 
 // ---------- offline (service worker caches the app, tracker and model)
@@ -478,14 +496,16 @@ function listen(id){
 // ---------- start / stop
 function resetDetect(){rows.length=0;for(const f of frames)if(!keep.has(f))f.b.close();frames.length=0;fpsE=0;lastT=0;lastVT=-1;lastFrameT=-1;det={state:'ready',tUp:0,tDown:0,tDone:0,cued:0}}
 let session=0;
+let fileStart=0,trackerClock=0;
 async function begin(src){
   if(running)return;const my=++session;
   err('');savePrefs();unlockAudio();
   $('#setup').hidden=true;$('#live').hidden=false;$('#res').hidden=true;status('Loading tracker…');
   try{
     if(src==='camera'){
-      stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}}});
-      vid.srcObject=stream;
+      const opened=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:1280},height:{ideal:720},frameRate:{ideal:60}}});
+      if(my!==session){opened.getTracks().forEach(t=>t.stop());return}
+      stream=opened;vid.srcObject=stream;
     }else{vid.srcObject=null;vid.src=URL.createObjectURL(src)}
     vid.muted=true;await vid.play();
     if(my!==session)return;
@@ -494,7 +514,7 @@ async function begin(src){
     if(!landmarker)landmarker=await loadTracker();
     if(my!==session)return; // stopped while loading
     resetDetect();running=true;
-    if(src!=='camera'){fileMode=true;vid.onended=()=>{if(fileMode&&running)finishFile()};vid.pause();vid.currentTime=0;vid.playbackRate=.3;await vid.play();status('Analysing test video…');loop();return}
+    if(src!=='camera'){fileStart=swings.length;fileMode=true;vid.onended=()=>{if(fileMode&&running)finishFile()};vid.pause();vid.currentTime=0;vid.playbackRate=.3;await vid.play();status('Analysing video…');loop();return}
     fileMode=false;status('Ready. Address the ball.','ready');loop();
   }catch(e){if(my!==session)return;stop();err(src==='camera'?'Could not open the camera ('+(e&&e.message||e)+'). Allow camera access for this site and try again.':'Could not start: '+(e&&e.message||e))}
 }
@@ -511,7 +531,7 @@ $('#file').onchange=e=>{const f=e.target.files[0];if(f)begin(f);e.target.value='
 $('#stopBtn').onclick=stop;
 document.addEventListener('visibilitychange',async()=>{if(!document.hidden&&running&&stream)try{wake=await navigator.wakeLock?.request('screen')}catch{}});
 function status(s,kind){$('#status').textContent=s;$('#dot').className=kind||''}
-function updateHome(){$('#sessCount').textContent=`${swings.length} swing${swings.length===1?'':'s'}`}
+function updateHome(){renderDrill();$('#sessCount').textContent=`${swings.length} swing${swings.length===1?'':'s'}`}
 
 // ---------- frame loop
 function loop(){
@@ -540,7 +560,9 @@ function addRow(t,lm){
 }
 function process(t){
   if(t<=lastT)return; // timestamps must increase for the tracker
-  const res=landmarker.detectForVideo(vid,t*1000);
+  // MediaPipe requires increasing timestamps even when another clip starts at zero.
+  trackerClock=Math.max(trackerClock+1,Math.round(t*1000));
+  const res=landmarker.detectForVideo(vid,trackerClock);
   const L=res.landmarks&&res.landmarks[0],lm=L?L.map(p=>[p.x,p.y,p.visibility??1]):null;
   VW=vid.videoWidth;VH=vid.videoHeight;
   addRow(t,lm);pushFrame(t,vid);drawOverlay(lm);
@@ -578,7 +600,7 @@ function trainerCue(t){
   det.cued=t;const a=actx.currentTime+.4,Dn=B/3;
   beep(a,660);beep(a+B,660);beep(a+B+Dn,1320);status('Go on the first beep','swing');
 }
-function finishFile(){if(det.state==='down'){det.state='cool';analyse(rows.length?rows[rows.length-1].t:0)}running=false;status(`Video done: ${swings.length} swing${swings.length===1?'':'s'} in session. Tap Stop.`)}
+function finishFile(){if(det.state==='down'){det.state='cool';analyse(rows.length?rows[rows.length-1].t:0)}running=false;const n=swings.length-fileStart;status(n?`Video done · ${n} swing${n===1?'':'s'} in clip`:'No swing found. Try a full-body clip.')}
 
 // ---------- analyse one swing
 function analyse(t){
@@ -595,11 +617,58 @@ function analyse(t){
   const B=num($('#trainer').value),trained=!fileMode&&B&&det.cued&&tm(A.ix.take)-det.cued<3?B:null;
   const rec={id,n,date:today(),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),club,score:J.score,tempo_pro_percentile:J.pp,
     trainer_target_s:trained,...m,labels:{}};
+  recordDrill(rec,J.B);
   const PI=predictImpact(m);if(PI){rec.pred_impact=PI.zone;rec.pred_impact_source=PI.source}
   last={id,n,A,m,J,clip,seq:poseSeq(A),keys:clip.length?['take','top','imp','fin'].map(k=>near(tm(A.ix[k]))):[]};
   swings.push(rec);history.push({...rec,labels:{}});saveAll();
   $('#count').textContent=swings.length;$('#replayBtn').disabled=!clip.length;$('#labelBtn').disabled=false;
   showResult(rec,J,trained,PI);if(!fileMode)status(`Swing ${n} measured`,'ready');
+}
+// A set belongs to one club and focus. Keep the completed set visible until the next valid rep.
+function currentSet(reps){
+  return reps.slice(-((reps.length%5)||5));
+}
+function drillSet(club,focus){
+  return currentSet(swings.filter(s=>s.club===club&&s.drill===focus));
+}
+function setStatus(set){
+  const count=set.filter(s=>s.on_target).length;
+  return set.length===5 ? `Set complete · ${count}/5 on target` : `${set.length}/5 swings · ${count} on target`;
+}
+function renderDrill(){
+  const focus=$('#focus').value,club=$('#club').value,free=focus==='Free';
+  const set=drillSet(club,focus),B=benchFor(club);
+  $('#drillType').textContent=free?'Open practice':'5-swing drill';
+  $('#drillTitle').textContent=free?'Free swing':focus==='Tempo'?'Find your rhythm':'Trace your path';
+  $('#drillTip').textContent=free?'Film your full swing and get one cue after each shot.':focus==='Tempo'
+    ?`Backswing to downswing target: ${B.pct[2]}–${B.pct[18]} to 1.`
+    :'Film from behind. Keep your hands within 3 cm of your backswing path on the way down.';
+  $('#reps').hidden=free;
+  $('#reps').innerHTML=Array.from({length:5},(_,i)=>`<i class="${set[i]?(set[i].on_target?'hit':'miss'):''}"></i>`).join('');
+  $('#drillStat').textContent=free?clubName(club):setStatus(set);
+}
+function recordDrill(s,B){
+  const focus=$('#focus').value;
+  if(focus==='Free')return;
+  const tempo=focus==='Tempo';
+  if(!tempo&&s.view!=='down-the-line')return;
+  const value=tempo?s.tempo_ratio:s.downswing_outside_backswing_cm;
+  if(!Number.isFinite(value))return;
+  s.drill=focus;
+  s.target_min=tempo?B.pct[2]:-3;
+  s.target_max=tempo?B.pct[18]:3;
+  s.on_target=value>=s.target_min&&value<=s.target_max;
+}
+function drillFeedback(s){
+  if($('#focus').value==='Free')return '';
+  if(!s.drill)return 'Hand path unavailable. Film from behind with both hands in view. This swing won’t count toward the drill.';
+  const set=drillSet(s.club,s.drill),tempo=s.drill==='Tempo';
+  const value=tempo?s.tempo_ratio:s.downswing_outside_backswing_cm;
+  const measure=tempo?`Tempo ${tf(value)} to 1`:`Hands ${Math.abs(value)} cm ${value<0?'inside':'outside'}`;
+  const cue=s.on_target?'On target. Repeat that feel.':tempo?
+    (value<s.target_min?'Try a longer count going back.':'Shorten the count going back.'):
+    (value>0?'Rehearse dropping your hands before turning.':'Rehearse tracing your backswing on the way down.');
+  return `${measure}. ${cue} ${set.length===5?setStatus(set):'Rep '+set.length+' of 5.'}`;
 }
 function saveAll(){store.set('session',swings);if(history.length>5000)history=history.slice(-5000);store.set('history',history);updateHome()}
 function showResult(m,J,target,PI){
@@ -609,7 +678,7 @@ function showResult(m,J,target,PI){
   const T=[['Tempo',tf(m.tempo_ratio)+':1','tour '+B.pct[10],m.tempo_ratio>=B.pct[2]&&m.tempo_ratio<=B.pct[18]?'':(m.tempo_ratio>=B.pct[0]&&m.tempo_ratio<=B.pct[20]?'mid':'bad')],
     ['Backswing',m.backswing_s.toFixed(2)+'s','tour '+B.back,grade(Math.max(0,B.back-.12-m.backswing_s),.05,.15)]];
   if(fo)T.push(['Sway',m.sway_cm+'cm','',grade(m.sway_cm,5,9)],['Weight shift',m.shift_cm+'cm','',grade(Math.max(0,3-m.shift_cm),0,4)],['Head to target',m.head_toward_target_cm+'cm','',grade(m.head_toward_target_cm,4,8)]);
-  else T.push(['Path',m.downswing_outside_backswing_cm==null?'–':sg(m.downswing_outside_backswing_cm)+'cm','',m.downswing_outside_backswing_cm==null?'info':grade(m.downswing_outside_backswing_cm,3,6)],
+  else T.push(['Hand path',m.downswing_outside_backswing_cm==null?'–':sg(m.downswing_outside_backswing_cm)+'cm','',m.downswing_outside_backswing_cm==null?'info':grade(Math.abs(m.downswing_outside_backswing_cm),3,6)],
     ['Head move',Math.round(J.head)+'cm','',grade(J.head,6,10)],['Hands high',sg(m.hands_higher_at_impact_cm)+'cm','',grade(m.hands_higher_at_impact_cm,8,13)]);
   T.push(['Posture',m.posture_address_deg+'→'+m.posture_impact_deg+'°','',grade(J.post,5,9)]);
   const mark={'':'✓',mid:'!',bad:'✕',info:''};
@@ -624,7 +693,9 @@ function showResult(m,J,target,PI){
   if(target){const d=m.backswing_s-target;talk+=Math.abs(d)<.08?'On the beat. ':d<0?`Backswing ${Math.round(-d*100)/100} seconds early. `:`Backswing ${Math.round(d*100)/100} seconds late. `}
   if(!fo&&m.downswing_outside_backswing_cm!=null)talk+=m.downswing_outside_backswing_cm>3?`Over the top ${Math.round(m.downswing_outside_backswing_cm)} centimetres. `:'Path good. ';
   if(PI&&PI.zone!=='centre'&&PI.P[PI.zone]>=.5)talk+=`Likely ${PI.zone} strike. `;
-  const id=m.id;say(talk+J.cue,()=>listen(id));
+  const feedback=drillFeedback(m);
+  if(feedback)$('#cue').textContent=feedback;
+  const id=m.id;say(feedback||talk+J.cue,()=>listen(id));
   dimLater();
 }
 function dimLater(){clearTimeout(dimLater.t);dimLater.t=setTimeout(()=>{$('#res').classList.add('mini')},10000)}
@@ -712,6 +783,16 @@ $('#labelBtn').onclick=()=>last&&openLabel(last.id);
 // ---------- session
 function openSession(){
   $('#session').hidden=false;const S=swings;
+  const groups=new Map();
+  for(const s of S)if(s.drill){
+    const key=clubName(s.club)+' · '+s.drill;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(s);
+  }
+  $('#drillSummary').innerHTML=[...groups].map(([key,reps])=>{
+    const lastSet=currentSet(reps);
+    return `<p><b>${esc(key)}</b><br>${setStatus(lastSet)}<br><span class="fine">${reps.filter(r=>r.on_target).length} of ${reps.length} on target this session</span></p>`;
+  }).join('');
   const avg=k=>{const v=S.map(s=>s[k]).filter(x=>x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length*10)/10:'–'};
   $('#sAvg').innerHTML=[['Swings',S.length],['Avg score',avg('score')],['Avg tempo',S.length?tf(avg('tempo_ratio'))+':1':'–']].map(([l,v])=>`<div class="t"><span>${l}</span><b>${esc(v)}</b></div>`).join('');
   $('#sRows').innerHTML=S.slice().reverse().map(s=>`<tr data-id="${s.id}"><td>${s.n}</td><td>${esc(clubName(s.club))}</td><td>${s.score}</td><td>${tf(s.tempo_ratio)}</td><td>${esc(s.view==='face-on'?(s.sway_cm+' sway'):(s.downswing_outside_backswing_cm??'–'))}</td><td class="lab">${esc(Object.values(s.labels||{}).join(', ')||'+ label')}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:left;color:var(--mute)">No swings yet. Tap Start and hit some balls.</td></tr>';
@@ -729,7 +810,7 @@ const flatten=list=>list.map(s=>{const {labels,...r}=s;for(const k of ['rating',
 $('#sCsv').onclick=()=>{const F=flatten(history);if(!F.length)return;const keys=[...new Set(F.flatMap(Object.keys))];
   dl([keys.join(',')].concat(F.map(s=>keys.map(k=>JSON.stringify(s[k]??'')).join(','))).join('\n'),'text/csv',`strike-live-all-${today()}.csv`)};
 $('#sJson').onclick=()=>{if(!history.length)return;dl(JSON.stringify({schema:'strike-live/2',exported:new Date().toISOString(),settings:{hand:$('#hand').value,height_cm:num($('#height').value)},swings:history},null,1),'application/json',`strike-live-training-${today()}.json`)};
-$('#count').textContent=swings.length;updateHome();
+syncChips();$('#count').textContent=swings.length;updateHome();
 
 // ---------- progress over weeks (one chart per measure, single series)
 let pClub='';
@@ -742,7 +823,7 @@ function openProgress(){
   const days=Object.keys(by).sort(),mean=(a,f)=>{const v=a.map(f).filter(x=>x!=null&&isFinite(x));return v.length?Math.round(v.reduce((p,q)=>p+q,0)/v.length*10)/10:null};
   const Dd=days.map(d=>({d,n:by[d].length,score:mean(by[d],s=>s.score),tempo:mean(by[d],s=>s.tempo_ratio),path:mean(by[d],s=>s.downswing_outside_backswing_cm),head:mean(by[d],s=>s.view==='face-on'?null:Math.hypot(s.head_side_cm,s.head_up_cm))}));
   const B=benchFor(pClub);
-  const C=[['score','Swing score','Higher is better',null],['tempo','Tempo ratio','Shaded: middle 80% of tour swings',[B.pct[2],B.pct[18]]],['path','Over the top (cm)','Behind-view swings. Shaded: on plane (under 3 cm)',[-3,3]],['head','Head movement to impact (cm)','Shaded: steady (under 6 cm)',[0,6]]];
+  const C=[['score','Swing score','Higher is better',null],['tempo','Tempo ratio','Shaded: middle 80% of tour swings',[B.pct[2],B.pct[18]]],['path','Hand path (cm)','Behind-view swings. Shaded band within 3 cm of backswing',[-3,3]],['head','Head movement to impact (cm)','Shaded: steady (under 6 cm)',[0,6]]];
   $('#pCharts').innerHTML=Dd.length?C.map(([k,t,s])=>`<div class="chart"><h3>${t}</h3><p>${s}</p><svg data-k="${k}" role="img" aria-label="${t} by day"></svg></div>`).join(''):'<p class="fine" style="margin-top:16px">No swings yet. Your trends appear here after your first session.</p>';
   for(const [k,,,band] of C){const svg=$(`#pCharts svg[data-k="${k}"]`);if(svg)drawLine(svg,Dd.filter(r=>r[k]!=null).map(r=>({x:r.d,y:r[k],n:r.n})),band)}
   $('#pRows').innerHTML=Dd.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${r.n}</td><td>${r.score??'–'}</td><td>${r.tempo==null?'–':tf(r.tempo)}</td><td>${r.path??'–'}</td><td>${r.head??'–'}</td></tr>`).join('')||'<tr><td colspan="6" style="text-align:left;color:var(--mute)">No swings yet</td></tr>';
@@ -770,6 +851,7 @@ $('#openProgress').onclick=openProgress;$('#pClose').onclick=()=>{$('#progress')
 
 // ---------- test hook: feed recorded landmarks through the live pipeline (no camera)
 async function simulate(P){
+  fileStart=swings.length;
   const my=++session;VW=P.w;VH=P.h;fileMode=true;running=true;resetDetect();
   $('#setup').hidden=true;$('#live').hidden=false;$('#res').hidden=true;status('Simulating…');
   const cv=document.createElement('canvas');cv.width=VW/4;cv.height=VH/4;const g=cv.getContext('2d');

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#527e83"/><stop offset=".48" stop-color="#ffd594"/><stop offset="1" stop-color="#efa05c"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="#0c211d"/><stop offset=".36" stop-color="#0c211de0"/><stop offset=".76" stop-color="#0c211d00"/></linearGradient>
+ <linearGradient id="grass" x2=".3" y2="1"><stop stop-color="#bbcf6c"/><stop offset="1" stop-color="#416946"/></linearGradient>
+ <path id="pine" d="M0 0l-5 19 3-2-7 16 5-2-9 18 6-3-9 19 13-2v10h6V63l13 2-10-20 7 4-9-19 5 3-7-16 3 2Z"/>
+ <g id="trees"><use href="#pine"/><use href="#pine" transform="translate(15 26) scale(.65)"/><use href="#pine" transform="translate(34 10) scale(.9)"/><use href="#pine" transform="translate(49 30) scale(.6)"/></g>
+ <filter id="noise"><feTurbulence baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V320H0Z"/>
+<circle cx="420" cy="104" r="42" fill="#fff4c3"/>
+<path fill="#fbe8c2" opacity=".56" d="M305 97l60-6 42 5-54 2zm163-33 94-7 35 4zm-48 54 84-5 33 4z"/>
+<path fill="#a69072" d="M0 164L270 93l21 8 29-13 37 19 16-2 54 31 51-17 21-14 11 3 59-32 31 14v160H0Z"/>
+<path fill="#557669" d="M0 110L290 90l42 37 31 8 41 24 57-17 28-14 30-5 81-33v170H0Z"/>
+<path fill="#345c51" d="M0 83Q232 97 384 181Q504 151 600 128V247H0Z"/>
+<g fill="#244c42"><use href="#trees" x="286" y="122"/><use href="#trees" transform="translate(338 150) scale(.62)"/><use href="#trees" transform="translate(375 162) scale(.46)"/><use href="#trees" transform="translate(407 158) scale(.5)"/><use href="#trees" transform="translate(445 156) scale(.55)"/><use href="#trees" x="534" y="119"/></g>
+<g fill="#103930"><use href="#trees" transform="translate(564 65) scale(1.7)"/><use href="#trees" transform="translate(520 125) scale(.98)"/></g>
+<path fill="#537847" d="M0 181Q248 169 435 199L600 177V320H0Z"/>
+<path fill="#254f36" d="M0 197Q321 240 600 183V320H0Z"/>
+<path fill="#ffda93" d="M600 204q-84 2-96 11t96-1"/>
+<path fill="url(#grass)" d="M600 230C524 205 353 212 337 236S474 257 303 320H600Z"/>
+<path fill="#143c31" d="M0 208Q270 196 405 272T600 284V320H0Z"/>
+<ellipse cx="491" cy="239" rx="9" ry="2.5" fill="#163927"/>
+<path d="M491 239l109 33v-6z" fill="#193f2c" opacity=".6"/>
+<path stroke="#fff6d5" stroke-width="3" d="M491 239V80"/>
+<path fill="#ff502c" d="M492 81l53 16-53 18Z"/>
+<path filter="url(#noise)" opacity=".105" d="M0 0H600V320H0Z"/>
+<path fill="url(#fade)" d="M0 0H600V320H0Z"/>
+</svg>
